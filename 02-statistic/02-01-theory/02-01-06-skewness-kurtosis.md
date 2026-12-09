@@ -147,7 +147,7 @@ then run the matching script in [02-03 Implementation](../02-03-implementation/R
 | # | Case study | Question | Key result |
 |---|------------|----------|------------|
 | e1 | [Eight delivery times](02-01-06-skewness-kurtosis-examples/02-01-06-e1.md) ([code](../02-03-implementation/02-03-06-e1.py)) | The table above, and the known values of section 5 | skew 1.80, excess kurtosis 2.03 |
-| e2 | [A right-skewed feature and the log transform](02-01-06-skewness-kurtosis-examples/02-01-06-e2.md) ([code](../02-03-implementation/02-03-06-e2.py)) | House prices are log-normal. How skewed, and what does taking the log do? | skew 2.26 in theory (2.14 in the sample), about 0 after the log; only 38% of houses are above the mean price |
+| e2 | [A right-skewed feature and the log transform](02-01-06-skewness-kurtosis-examples/02-01-06-e2.md) ([code](../02-03-implementation/02-03-06-e2.py)) | House prices are log-normal. How skewed, and what does taking the log do? | skew 2.26 in theory (2.19 in the data), about 0 after the log; only 38% of houses are above the mean price |
 | e3 | [Heavy tails and 3-sigma days](02-01-06-skewness-kurtosis-examples/02-01-06-e3.md) ([code](../02-03-implementation/02-03-06-e3.py)) | Daily changes with the same sd as a Gaussian but excess kurtosis 6. How often are big moves? | beyond 3 sd: 4.3× as often; beyond 5 sd: about 2,300× |
 
 ## Summary

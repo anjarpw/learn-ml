@@ -169,6 +169,17 @@ Every case-study script in [02-03 Implementation](../02-03-implementation/README
 - **Reinforcement learning** maximises the **expected** total reward.
 - **Batch normalisation** keeps track of the mean and variance of each layer's activations.
 
+## 10. Case studies
+
+Each case study has a **by-hand walkthrough** (the link: problem, computation step by step, picture; no code). Read it first,
+then run the matching script in [02-03 Implementation](../02-03-implementation/README.md) to check the numbers.
+
+| # | Case study | Question | Key result |
+|---|------------|----------|------------|
+| e1 | [Pricing an insurance policy](02-01-02-expectation-examples/02-01-02-e1.md) ([code](../02-03-implementation/02-03-02-e1.py)) | Payouts 0 / 2,000 / 10,000 with probabilities 0.88 / 0.10 / 0.02. Expected payout, variance, and the risk of a book of 1,000 policies | E = 400, sd 1,497 per policy; with a 20% loading the book loses money about 4.5% of years |
+| e2 | [Waiting times: integrals for E[X] and Var(X)](02-01-02-expectation-examples/02-01-02-e2.md) ([code](../02-03-implementation/02-03-02-e2.py)) | Uniform bus wait, $f(x) = 2x$, and an exponential taxi wait, all by integration | bus 5 and 8.33; $f = 2x$: 2/3 and 1/18; taxi 5 and 25 |
+| e3 | [Rules for sums, scaling and averages](02-01-02-expectation-examples/02-01-02-e3.md) ([code](../02-03-implementation/02-03-02-e3.py)) | Two dice (sum, difference, product), °C → °F, averages of $n$ dice | sum: 7 and 5.83; $F$: 68 °F, sd 9 °F; Var of the average = 2.917/n |
+
 ## Summary
 
 | Idea | Takeaway |

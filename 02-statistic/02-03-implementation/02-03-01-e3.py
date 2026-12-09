@@ -6,6 +6,7 @@ Three machines make 50%, 30% and 20% of the parts, with defect rates 1%, 2% and 
 Part 1: a part is defective. Which machine most likely made it?
 Part 2: a box from ONE unknown machine. We inspect parts one by one and update after each,
 the posterior after every part becoming the prior for the next.
+Data: generated in the script (20,000-part production log, seed 42), and data/02-03-01-e3-box.csv (part_no, defective)
 """
 from pathlib import Path
 
@@ -13,11 +14,26 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+import pandas as pd
 from scipy import stats
 
+DATA = Path(__file__).parent / "data"
+
+# 0. The data: last month's production log (which machine, defective or not)
+# 20,000 rows, so the data are generated here (seed 42 makes them the same on every run):
+# A made 10,000 parts (100 defective), B 6,000 (120), C 4,000 (200)
+rng = np.random.default_rng(42)
+parts = []
+for m, n, bad in (("A", 10_000, 100), ("B", 6_000, 120), ("C", 4_000, 200)):
+    parts.append(pd.DataFrame({"machine": m, "defective": rng.permutation(np.r_[np.ones(bad, int), np.zeros(n - bad, int)])}))
+log = pd.concat(parts).sample(frac=1, random_state=42).reset_index(drop=True)
+log.insert(0, "part_id", np.arange(1, len(log) + 1))
+print(log.head(), "\n")
+print(pd.crosstab(log.machine, log.defective, margins=True), "\n")
 machines = ["A", "B", "C"]
-prior = np.array([0.50, 0.30, 0.20])            # share of production
-defect = np.array([0.01, 0.02, 0.05])           # P(defective | machine)
+prior = log.machine.value_counts(normalize=True)[machines].to_numpy()   # share of production
+defect = log.groupby("machine").defective.mean()[machines].to_numpy()   # P(defective | machine)
+print("share of production:", prior, " defect rates:", defect)
 
 # Part 1: one defective part
 joint = prior * defect                          # P(machine and defective)
@@ -27,15 +43,12 @@ print(f"P(defective) = {' + '.join(f'{j:.3f}' for j in joint)} = {p_def:.3f}")
 for m, pr, j, po in zip(machines, prior, joint, post):
     print(f"machine {m}: prior {pr:.2f}, P(def and {m}) {j:.3f}, P({m} | defective) = {po:.4f}")
 
-rng = np.random.default_rng(14)
-n = 2_000_000
-which = rng.choice(3, size=n, p=prior)
-is_def = rng.random(n) < defect[which]
-print("simulation:", ", ".join(f"{m} {np.mean(which[is_def] == i):.4f}" for i, m in enumerate(machines)))
+bad = log[log.defective == 1]
+print("data, share of defective parts per machine:", ", ".join(f"{m} {np.mean(bad.machine == m):.4f}" for m in machines))
 
-# Part 2: a box of 40 parts from one unknown machine; parts 7, 18 and 22 turn out defective
-parts = np.zeros(40, dtype=bool)
-parts[[6, 17, 21]] = True
+# Part 2: a box of 40 parts from one unknown machine, inspected in order
+parts = pd.read_csv(DATA / "02-03-01-e3-box.csv").defective.to_numpy().astype(bool)
+print("\ndefective parts in the box:", (np.flatnonzero(parts) + 1).tolist())
 belief = prior.copy()
 history = [belief.copy()]
 for i, bad in enumerate(parts, start=1):

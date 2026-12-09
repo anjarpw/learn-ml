@@ -4,6 +4,7 @@ Theory: ../02-01-theory/02-01-03-gaussian-distribution.md
 Worked by hand (read first): ../02-01-theory/02-01-03-gaussian-distribution-examples/02-01-03-e2.md
 A machine makes bolts with diameter N(10.00, 0.02^2) mm. The spec is 10.00 +/- 0.05 mm.
 How many bolts are scrapped, what does a drift of the mean do, and how precise must the machine be?
+Data: data/02-03-03-e2-bolts.csv (bolt_id, diameter_mm)
 """
 from pathlib import Path
 
@@ -11,9 +12,17 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+import pandas as pd
 from scipy import stats
 
-mu, sigma = 10.00, 0.02          # mm
+DATA = Path(__file__).parent / "data"
+
+# 0. The data: 500 bolts measured with a micrometer
+df = pd.read_csv(DATA / "02-03-03-e2-bolts.csv")
+print(df.head(), "\n")
+d = df.diameter_mm.to_numpy()
+print(f"sample mean {d.mean():.4f} mm, sample sd {d.std(ddof=1):.4f} mm -> model N(10.00, 0.02^2)")
+mu, sigma = 10.00, 0.02          # mm, the rounded estimates
 low, high = 9.95, 10.05          # spec limits
 cost_scrap = 0.40                # cost of one scrapped bolt
 
@@ -39,15 +48,14 @@ z_needed = stats.norm.ppf(1 - 0.001 / 2)
 sigma_needed = (high - mu) / z_needed
 print(f"for 0.1% scrap: z = {z_needed:.3f}, sigma <= {sigma_needed:.4f} mm")
 
-# 4. Simulate 200,000 bolts and check mean, variance and the scrap rate
-rng = np.random.default_rng(1)
-d = rng.normal(mu, sigma, size=200_000)
-print(f"sample mean = {d.mean():.5f} vs mu = {mu}")
-print(f"sample var  = {d.var(ddof=1):.3e} vs sigma^2 = {sigma**2:.3e}")
-print(f"simulated scrap rate = {np.mean((d < low) | (d > high)):.4%}")
+# 4. Compare with the 500 measured bolts
+out_of_spec = (d < low) | (d > high)
+print(f"measured bolts out of spec: {out_of_spec.sum()} of {len(d)} = {out_of_spec.mean():.2%} "
+      f"(model expects {len(d) * p:.1f} +/- {np.sqrt(len(d) * p * (1 - p)):.1f})")
 
 # 5. Plot both machines against the spec limits
 grid = np.linspace(9.90, 10.12, 500)
+plt.hist(d, bins=30, density=True, alpha=0.3, color="tab:blue", label="500 measured bolts")
 plt.plot(grid, stats.norm.pdf(grid, mu, sigma), label="centred, mean 10.00")
 plt.plot(grid, stats.norm.pdf(grid, 10.02, sigma), label="drifted, mean 10.02")
 for lim in (low, high):

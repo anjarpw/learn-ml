@@ -5,6 +5,7 @@ Worked by hand (read first): ../02-01-theory/02-01-06-skewness-kurtosis-examples
 Builds the table of deviations, squares, cubes and fourth powers from the theory page,
 compares with scipy.stats.skew / kurtosis, then checks the known values for the standard
 distributions (formula vs SciPy vs simulation).
+Data: data/02-03-06-e1-deliveries.csv (parcel_id, days)
 """
 from pathlib import Path
 
@@ -12,9 +13,14 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+import pandas as pd
 from scipy import stats
 
-days = np.array([1, 2, 2, 3, 3, 3, 4, 10], dtype=float)    # delivery times of 8 parcels
+DATA = Path(__file__).parent / "data"
+
+df = pd.read_csv(DATA / "02-03-06-e1-deliveries.csv")     # delivery times of 8 parcels
+print(df, "\n")
+days = df.days.to_numpy(dtype=float)
 
 # 1. The table from the theory page (population formulas: divide by n)
 mu = days.mean()

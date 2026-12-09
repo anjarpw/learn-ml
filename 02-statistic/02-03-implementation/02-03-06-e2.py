@@ -5,6 +5,7 @@ Worked by hand (read first): ../02-01-theory/02-01-06-skewness-kurtosis-examples
 House prices (or incomes, page views, response times) are usually right-skewed: most are moderate,
 a few are huge. That pulls the mean above the median and lets a few rows dominate a squared-error model.
 Taking the log often makes the feature close to symmetric.
+Data: generated in the script (20,000 houses, seed 42): house_id, price_k
 """
 from pathlib import Path
 
@@ -12,11 +13,18 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+import pandas as pd
 from scipy import stats
 
-rng = np.random.default_rng(10)
-# log-normal prices: log(price) ~ N(log(300), 0.6^2), in thousands
-price = rng.lognormal(mean=np.log(300), sigma=0.6, size=20_000)
+
+# The data: 20,000 house prices in thousands. Their logs are close to N(log 300, 0.6^2): a log-normal
+# 20,000 rows, so the data are generated here (seed 42 makes them the same on every run):
+# log(price) ~ N(log 300, 0.6^2), i.e. log-normal prices with median 300 thousand
+rng = np.random.default_rng(42)
+df = pd.DataFrame({"house_id": np.arange(1, 20_001), "price_k": np.round(rng.lognormal(np.log(300), 0.6, 20_000), 1)})
+print(df.head(), "\n")
+price = df.price_k.to_numpy()
+print(f"log(price): mean {np.log(price).mean():.3f} (log 300 = {np.log(300):.3f}), sd {np.log(price).std(ddof=1):.3f}")
 
 def describe(name, x):
     print(f"{name:12s} mean {x.mean():9.2f}  median {np.median(x):9.2f}  "

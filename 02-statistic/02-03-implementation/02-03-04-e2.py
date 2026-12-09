@@ -4,6 +4,7 @@ Theory: ../02-01-theory/02-01-04-binomial-distribution.md
 Worked by hand (read first): ../02-01-theory/02-01-04-binomial-distribution-examples/02-01-04-e2.md
 A model with true accuracy 0.85 is scored on 200 test cases. The number correct is Binomial(200, 0.85).
 How lucky can it look, and can two equally good models look different?
+Data: data/02-03-04-e2-test-results.csv (case_id, correct)
 """
 from pathlib import Path
 
@@ -11,9 +12,16 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+import pandas as pd
 from scipy import stats
 
-n, p = 200, 0.85
+DATA = Path(__file__).parent / "data"
+
+# 0. The data: the model's result on each of the 200 test cases (1 = correct)
+df = pd.read_csv(DATA / "02-03-04-e2-test-results.csv")
+print(df.head(), "\n")
+n, p = len(df), df.correct.mean()
+print(f"{df.correct.sum()} of {n} correct -> accuracy {p:.2f}; assume this is the model's true accuracy")
 correct = stats.binom(n, p)
 
 # 1. Mean and variance of the count and of the accuracy (count / n)

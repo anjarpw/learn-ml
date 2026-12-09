@@ -4,6 +4,7 @@ Theory: ../02-01-theory/02-01-05-poisson-distribution.md
 Worked by hand (read first): ../02-01-theory/02-01-05-poisson-distribution-examples/02-01-05-e2.md
 A service normally logs 3 errors a day. Today it logged 9. Is that unusual?
 Pick an alert threshold, test it on a simulated year, and check the binomial -> Poisson limit.
+Data: data/02-03-05-e2-errors.csv (day, errors, incident)
 """
 from pathlib import Path
 
@@ -11,7 +12,10 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+import pandas as pd
 from scipy import stats
+
+DATA = Path(__file__).parent / "data"
 
 lam = 3.0
 
@@ -24,11 +28,11 @@ t = int(stats.poisson.ppf(0.99, lam)) + 1
 print(f"alert when errors >= {t}: false-alarm rate {stats.poisson.sf(t - 1, lam):.4f} per day, "
       f"expected {365 * stats.poisson.sf(t - 1, lam):.1f} false alarms a year")
 
-# 3. A simulated year: normal days at lambda = 3, plus 5 incident days at lambda = 12
-rng = np.random.default_rng(14)
-days = rng.poisson(lam, size=365)
-incident = rng.choice(365, size=5, replace=False)
-days[incident] = rng.poisson(12.0, size=5)
+# 3. Test the threshold on last year's log; the incident column was filled in afterwards from post-mortems
+df = pd.read_csv(DATA / "02-03-05-e2-errors.csv")
+print(df.head(), "\n")
+days = df.errors.to_numpy()
+incident = np.flatnonzero(df.incident.to_numpy() == 1)
 alerts = np.flatnonzero(days >= t)
 caught = np.intersect1d(alerts, incident)
 normal = np.delete(days, incident)

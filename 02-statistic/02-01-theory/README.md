@@ -20,7 +20,7 @@ Read them in order. Each page ends with a **Next** link.
 | 6 | [Skewness and kurtosis](02-01-06-skewness-kurtosis.md) | the 3rd and 4th moments: lopsided shapes and heavy tails, in pictures; mean vs median; excess kurtosis |
 | 7 | [Confidence level](02-01-07-confidence-level.md) | confidence intervals, z-values 1.645 / 1.96 / 2.576, what "95%" really means |
 
-Pages 1, 3, 4, 5 and 6 each end with three **case studies** (e1, e2, e3). Every case study has two parts:
+Every page ends with three **case studies** (e1, e2, e3). Every case study has two parts:
 
 1. a **by-hand walkthrough** in the topic's `-examples` folder here in 02-01, e.g. [02-01-03-gaussian-distribution-examples/02-01-03-e1.md](02-01-03-gaussian-distribution-examples/02-01-03-e1.md): the problem, the computation step by step, a picture, exercises. No code. Read this first.
 2. a **script** in [02-03 Implementation](../02-03-implementation/README.md) with the same numbers, e.g. `02-03-03-e1.py`, which repeats the computation and checks it by simulation.
@@ -28,10 +28,12 @@ Pages 1, 3, 4, 5 and 6 each end with three **case studies** (e1, e2, e3). Every 
 | Page | e1 | e2 | e3 |
 |------|----|----|----|
 | 1 Bayes | [rare-disease test](02-01-01-bayes-theorem-examples/02-01-01-e1.md) | [spam filter](02-01-01-bayes-theorem-examples/02-01-01-e2.md) | [defective parts](02-01-01-bayes-theorem-examples/02-01-01-e3.md) |
+| 2 Expectation | [insurance policy](02-01-02-expectation-examples/02-01-02-e1.md) | [waiting times](02-01-02-expectation-examples/02-01-02-e2.md) | [sums, scaling, averages](02-01-02-expectation-examples/02-01-02-e3.md) |
 | 3 Gaussian | [heights](02-01-03-gaussian-distribution-examples/02-01-03-e1.md) | [bolt tolerances](02-01-03-gaussian-distribution-examples/02-01-03-e2.md) | [averaging sensor readings](02-01-03-gaussian-distribution-examples/02-01-03-e3.md) |
 | 4 Binomial | [spam count](02-01-04-binomial-distribution-examples/02-01-04-e1.md) | [classifier test score](02-01-04-binomial-distribution-examples/02-01-04-e2.md) | [airline overbooking](02-01-04-binomial-distribution-examples/02-01-04-e3.md) |
 | 5 Poisson | [help desk](02-01-05-poisson-distribution-examples/02-01-05-e1.md) | [error alerts](02-01-05-poisson-distribution-examples/02-01-05-e2.md) | [arrivals and over-dispersion](02-01-05-poisson-distribution-examples/02-01-05-e3.md) |
 | 6 Skewness and kurtosis | [delivery times](02-01-06-skewness-kurtosis-examples/02-01-06-e1.md) | [log transform](02-01-06-skewness-kurtosis-examples/02-01-06-e2.md) | [heavy tails](02-01-06-skewness-kurtosis-examples/02-01-06-e3.md) |
+| 7 Confidence level | [average height](02-01-07-confidence-level-examples/02-01-07-e1.md) | [model A vs B](02-01-07-confidence-level-examples/02-01-07-e2.md) | [small sample, t interval](02-01-07-confidence-level-examples/02-01-07-e3.md) |
 
 ## How the pages connect
 

@@ -5,6 +5,7 @@ Worked by hand (read first): ../02-01-theory/02-01-04-binomial-distribution-exam
 A plane has 100 seats. Each ticket holder shows up with probability 0.92, independently.
 If the airline sells t tickets, the number who show up is Binomial(t, 0.92).
 Expectation decides how many tickets to sell.
+Data: data/02-03-04-e3-flights.csv (flight_id, tickets_sold, showed_up)
 """
 from pathlib import Path
 
@@ -12,9 +13,17 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+import pandas as pd
 from scipy import stats
 
-seats, p = 100, 0.92
+DATA = Path(__file__).parent / "data"
+
+# 0. The data: 400 past flights, each sold 105 tickets; how many passengers showed up
+hist = pd.read_csv(DATA / "02-03-04-e3-flights.csv")
+print(hist.head(), "\n")
+p = hist.showed_up.sum() / hist.tickets_sold.sum()     # estimated show-up probability
+print(f"show-up rate in the data: {p:.2f}")
+seats = 100
 fare, bump_cost = 200, 600           # non-refundable fare per ticket, cost per passenger who cannot board
 
 def summary(t):
@@ -31,11 +40,11 @@ print(f"t = {t}: E[show] = t p = {t * p:.1f}, Var = t p (1-p) = {t * p * (1 - p)
 p_over, e_bumped, e_profit = summary(t)
 print(f"P(overbooked) = {p_over:.4f}, E[bumped] = {e_bumped:.4f}, E[profit] = {e_profit:,.0f}")
 
-# 2. Check by simulating 200,000 flights
-rng = np.random.default_rng(5)
-show = rng.binomial(t, p, size=200_000)
-print(f"simulated: mean {show.mean():.3f}, var {show.var(ddof=1):.3f}, "
-      f"P(overbooked) {np.mean(show > seats):.4f}, mean bumped {np.maximum(show - seats, 0).mean():.4f}")
+# 2. Check against the 400 past flights (all sold 105 tickets)
+show = hist.showed_up.to_numpy()
+print(f"data: mean {show.mean():.3f}, var {show.var(ddof=1):.3f}, "
+      f"overbooked on {np.sum(show > seats)} of {len(show)} flights ({np.mean(show > seats):.4f}), "
+      f"mean bumped {np.maximum(show - seats, 0).mean():.4f}")
 
 # 3. Try every ticket count from 100 to 115
 print("\ntickets  P(overbooked)  E[bumped]  E[profit]")

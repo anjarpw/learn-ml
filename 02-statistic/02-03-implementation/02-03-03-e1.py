@@ -4,6 +4,7 @@ Theory: ../02-01-theory/02-01-03-gaussian-distribution.md
 Worked by hand (read first): ../02-01-theory/02-01-03-gaussian-distribution-examples/02-01-03-e1.md
 Mean and variance from the integral definitions, probabilities as areas,
 percentiles, and a simulation that checks E[X] = mu and Var(X) = sigma^2.
+Data: data/02-03-03-e1-heights.csv (person_id, height_cm)
 """
 from pathlib import Path
 
@@ -11,9 +12,17 @@ import matplotlib
 matplotlib.use("Agg")                       # save the plot to a file, no window
 import matplotlib.pyplot as plt
 import numpy as np
+import pandas as pd
 from scipy import integrate, stats
 
-mu, sigma = 170.0, 10.0
+DATA = Path(__file__).parent / "data"
+
+# 0. The data: 1,000 measured adult heights. Estimate the two Gaussian parameters from it
+df = pd.read_csv(DATA / "02-03-03-e1-heights.csv")
+print(df.head(), "\n")
+x = df.height_cm.to_numpy()
+print(f"sample mean {x.mean():.2f} cm, sample sd {x.std(ddof=1):.2f} cm -> model N(170, 10^2)")
+mu, sigma = round(x.mean()), round(x.std(ddof=1))
 heights = stats.norm(loc=mu, scale=sigma)
 
 # 1. Mean and variance from the definitions: E[X] = int x f(x) dx, Var = int (x - mu)^2 f(x) dx
@@ -36,9 +45,8 @@ print(f"P(X > 200)        = {heights.sf(200):.5f}")
 print(f"95th percentile   = {heights.ppf(0.95):.1f} cm")
 print(f"a doorway 99% of people fit under: {heights.ppf(0.99):.1f} cm")
 
-# 4. Simulate 100,000 people and compare with the formulas
-rng = np.random.default_rng(0)
-x = rng.normal(mu, sigma, size=100_000)
+# 4. Does the model fit the data? Compare shares in the data with the model's areas
+print(f"data: share taller than 185 cm {np.mean(x > 185):.4f} (model {heights.sf(185):.4f})")
 print(f"sample mean = {x.mean():.3f} vs mu = {mu}")
 print(f"sample var  = {x.var(ddof=1):.3f} vs sigma^2 = {sigma**2}")
 for k in (1, 2, 3):
@@ -47,7 +55,7 @@ for k in (1, 2, 3):
 
 # 5. Plot: histogram of the simulation against the density
 grid = np.linspace(130, 210, 400)
-plt.hist(x, bins=80, density=True, alpha=0.5, label="100,000 simulated heights")
+plt.hist(x, bins=40, density=True, alpha=0.5, label="1,000 measured heights")
 plt.plot(grid, heights.pdf(grid), lw=2, label="N(170, 10²) density")
 plt.axvline(mu, ls="--", c="k", lw=1, label="mean 170")
 plt.xlabel("height (cm)"); plt.ylabel("density"); plt.legend()

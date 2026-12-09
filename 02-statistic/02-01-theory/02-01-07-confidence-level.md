@@ -119,6 +119,17 @@ but they answer different questions.
 - **Prediction bands** in regression: $\hat{y} \pm 1.96\,\sigma$ (see the regression figure in the deep-dive doc).
 - **Choosing test-set size**: the $n = (z\sigma/E)^2$ formula tells you how many examples you need for a given precision.
 
+## 9. Case studies
+
+Each case study has a **by-hand walkthrough** (the link: problem, computation step by step, picture; no code). Read it first,
+then run the matching script in [02-03 Implementation](../02-03-implementation/README.md) to check the numbers.
+
+| # | Case study | Question | Key result |
+|---|------------|----------|------------|
+| e1 | [Average height, and what 95% means](02-01-07-confidence-level-examples/02-01-07-e1.md) ([code](../02-03-implementation/02-03-07-e1.py)) | The intervals of section 4, the sample size for ±1 cm, and 10,000 repeated studies | [169.24, 173.16] at 95%; 385 people for ±1 cm; 95.1% of intervals catch the true mean |
+| e2 | [Is model B really better than model A?](02-01-07-confidence-level-examples/02-01-07-e2.md) ([code](../02-03-implementation/02-03-07-e2.py)) | 850/1000 vs 870/1000 on separate test sets | difference 0.020 ± 0.030 contains 0; about 2,300 cases each needed |
+| e3 | [A small sample with unknown sigma (the t interval)](02-01-07-confidence-level-examples/02-01-07-e3.md) ([code](../02-03-implementation/02-03-07-e3.py)) | Ten battery lifetimes, $\sigma$ unknown | 10.30 ± 0.37 hours with t = 2.262; using 1.96 would cover only about 92% |
+
 ## Summary
 
 | Idea | Takeaway |

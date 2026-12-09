@@ -5,6 +5,7 @@ Worked by hand (read first): ../02-01-theory/02-01-03-gaussian-distribution-exam
 A thermometer reads the true 25.0 degC plus noise with sigma = 0.5 degC.
 The average of n readings has mean 25.0 and variance sigma^2 / n. Even averages of non-Gaussian
 noise become Gaussian (Central Limit Theorem).
+Data: generated in the script (6,400 readings, seed 42): reading_no, temp_c
 """
 from pathlib import Path
 
@@ -12,19 +13,29 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+import pandas as pd
 from scipy import stats
 
+
+# 0. The data: 6,400 readings of a thermometer in a room held at exactly 25.0 degC
+# 6,400 rows, so the data are generated here (seed 42 makes them the same on every run):
+# each reading = 25.0 + Gaussian noise with sd 0.5, rounded to 0.01 degC like the display
+rng = np.random.default_rng(42)
+df = pd.DataFrame({"reading_no": np.arange(1, 6_401), "temp_c": np.round(25.0 + rng.normal(0, 0.5, 6_400), 2)})
+print(df.head(), "\n")
+r = df.temp_c.to_numpy()
+print(f"readings: mean {r.mean():.3f}, sd {r.std(ddof=1):.3f} -> noise sigma about 0.5 degC")
 true_temp, sigma = 25.0, 0.5
 rng = np.random.default_rng(2)
-trials = 20_000                       # how many times we repeat "take n readings and average"
+trials = 20_000                       # for the uniform-noise experiment in part 3
 
 # 1. Var(mean of n) = sigma^2 / n: check by simulation
-print(" n   mean of averages   var of averages   sigma^2/n")
+# Cut the 6,400 readings into blocks of n consecutive readings and average each block
+print(" n   blocks   mean of averages   var of averages   sigma^2/n")
 fig, axes = plt.subplots(1, 4, figsize=(14, 3), sharex=True)
 for ax, n in zip(axes, (1, 4, 16, 64)):
-    readings = rng.normal(true_temp, sigma, size=(trials, n))
-    avg = readings.mean(axis=1)
-    print(f"{n:2d}   {avg.mean():16.4f}   {avg.var(ddof=1):15.5f}   {sigma**2 / n:9.5f}")
+    avg = r.reshape(-1, n).mean(axis=1)
+    print(f"{n:2d}   {len(avg):6d}   {avg.mean():16.4f}   {avg.var(ddof=1):15.5f}   {sigma**2 / n:9.5f}")
     ax.hist(avg, bins=60, density=True, alpha=0.6)
     ax.set_title(f"average of {n} readings")
     ax.set_xlabel("degC")
