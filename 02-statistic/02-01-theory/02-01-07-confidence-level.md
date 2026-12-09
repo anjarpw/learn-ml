@@ -1,6 +1,6 @@
 # Confidence Level and Confidence Intervals
 
-**Back:** [← Poisson distribution](02-01-04-poisson-distribution.md) · Deep dive: [Probability, Bayes' theorem and linear regression](https://claude.ai/artifact/GMtWTfVukjgWpTgVLbZSgd)
+**Back:** [← Skewness and kurtosis](02-01-06-skewness-kurtosis.md) · Deep dive: [Probability, Bayes' theorem and linear regression](https://claude.ai/artifact/GMtWTfVukjgWpTgVLbZSgd)
 
 ## 1. The idea
 
@@ -16,7 +16,7 @@ The **confidence level** (90%, 95%, 99%) says how reliable the **method** that b
 
 ## 2. Why the Gaussian appears
 
-From the [Gaussian page](02-01-02-gaussian-distribution.md): the average of $n$ samples is (by the Central Limit Theorem) approximately
+From the [Gaussian page](02-01-03-gaussian-distribution.md): the average of $n$ samples is (by the Central Limit Theorem) approximately
 
 ```math
 \bar{X} \sim \mathcal{N}\!\left(\mu,\; \frac{\sigma^2}{n}\right) \qquad \text{standard error } SE = \frac{\sigma}{\sqrt{n}}
@@ -74,7 +74,7 @@ n = \left(\frac{z\,\sigma}{E}\right)^2 = \left(\frac{1.96 \times 10}{1}\right)^2
 ## 5. Worked example: a classifier's accuracy (a binomial proportion)
 
 A model gets 850 of 1,000 test cases right. Accuracy $\hat{p} = 0.85$. The count of correct answers is
-[binomial](02-01-03-binomial-distribution.md), so the proportion has standard error $\sqrt{p(1-p)/n}$:
+[binomial](02-01-04-binomial-distribution.md), so the proportion has standard error $\sqrt{p(1-p)/n}$:
 
 ```math
 SE = \sqrt{\frac{0.85 \times 0.15}{1000}} \approx 0.0113 \qquad 95\%:\; 0.85 \pm 1.96 \times 0.0113 = 0.85 \pm 0.022
@@ -131,4 +131,4 @@ but they answer different questions.
 
 ---
 
-**Back:** [← Poisson distribution](02-01-04-poisson-distribution.md) · **Next:** [Back to the index ↺](README.md)
+**Back:** [← Skewness and kurtosis](02-01-06-skewness-kurtosis.md) · **Next:** [Back to the index ↺](README.md)

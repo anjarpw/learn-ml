@@ -132,6 +132,17 @@ Two positives take you from 1% to about **48%**. This "posterior becomes the nex
 - **Precision vs recall** in classification are exactly PPV ($P(D \mid +)$) vs sensitivity ($P(+ \mid D)$). With imbalanced classes, high recall can still give low precision, as in the table above.
 - **Bayesian inference**: the prior over model parameters is updated by the data's likelihood. The distributions on the next pages (Gaussian, binomial, Poisson) are the usual likelihood pieces.
 
+## 8. Case studies
+
+Each case study has a **by-hand walkthrough** (the link: problem, computation step by step, picture; no code). Read it first,
+then run the matching script in [02-03 Implementation](../02-03-implementation/README.md) to check the numbers.
+
+| # | Case study | Question | Key result |
+|---|------------|----------|------------|
+| e1 | [A positive test for a rare disease](02-01-01-bayes-theorem-examples/02-01-01-e1.md) ([code](../02-03-implementation/02-03-01-e1.py)) | The example above, checked on 1,000,000 simulated people; how the answer depends on the prior | 8.8% after one positive, 48% after two; 51% if the prior is 10% |
+| e2 | [A tiny Naive Bayes spam filter](02-01-01-bayes-theorem-examples/02-01-01-e2.md) ([code](../02-03-implementation/02-03-01-e2.py)) | Three words with known spam and ham rates. Is "free + winner" spam? | 99.7%; in log-odds each word just adds its evidence |
+| e3 | [Which machine made the defective part?](02-01-01-bayes-theorem-examples/02-01-01-e3.md) ([code](../02-03-implementation/02-03-01-e3.py)) | Three machines, different defect rates; then updating part by part on a box from one machine | the 5%-defect machine is 48% likely; 3 defects in 40 parts make it 72% |
+
 ## Summary
 
 | Idea | Takeaway |
@@ -144,4 +155,4 @@ Two positives take you from 1% to about **48%**. This "posterior becomes the nex
 
 ---
 
-**Back:** [← Probability and statistics theory](README.md) · **Next:** [Gaussian distribution →](02-01-02-gaussian-distribution.md)
+**Back:** [← Probability and statistics theory](README.md) · **Next:** [Expectation and variance →](02-01-02-expectation.md)

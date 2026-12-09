@@ -1,6 +1,6 @@
 # Binomial Distribution
 
-**Back:** [← Gaussian distribution](02-01-02-gaussian-distribution.md) · Deep dive: [Probability distributions](https://claude.ai/artifact/8VcYaUx577aua4A2MPjsHM)
+**Back:** [← Gaussian distribution](02-01-03-gaussian-distribution.md) · Deep dive: [Probability distributions](https://claude.ai/artifact/8VcYaUx577aua4A2MPjsHM)
 
 ## 1. The idea
 
@@ -54,9 +54,47 @@ P(X = k) = \binom{n}{k}\, p^k\, (1-p)^{n-k}
 E[X] = np \qquad \text{Var}(X) = np(1-p) \qquad \sigma = \sqrt{np(1-p)}
 ```
 
-Why: $X$ is the sum of $n$ independent Bernoulli trials, each with mean $p$ and variance $p(1-p)$, and means and variances of independent pieces add up.
+**Intuition.** Each trial contributes $p$ successes "on average", and there are $n$ trials, so you expect $np$
+(10 emails × 20% spam = 2 spam). The spread depends on how unpredictable each trial is: $p(1-p)$ is largest at $p = 0.5$
+(a fair coin, most uncertain) and shrinks to 0 as $p$ goes to 0 or 1 (the outcome is almost certain).
+More trials make the count spread more ($\sigma$ grows like $\sqrt n$), but the **share** of successes $X/n$ spreads less: $\text{Var}(X/n) = p(1-p)/n$.
 
-The variance is largest at $p = 0.5$ (most uncertain) and shrinks toward 0 as $p$ goes to 0 or 1.
+### Derivation 1: a sum of Bernoulli trials (the quick way)
+
+Write $X = B_1 + B_2 + \dots + B_n$, where $B_i$ is 1 if trial $i$ succeeds and 0 if not. For one trial, with the
+[discrete definitions](02-01-02-expectation.md):
+
+```math
+E[B] = 0 \cdot (1-p) + 1 \cdot p = p \qquad E[B^2] = 0^2 (1-p) + 1^2 p = p \qquad \text{Var}(B) = E[B^2] - E[B]^2 = p - p^2 = p(1-p)
+```
+
+Means always add, and variances add because the trials are independent:
+
+```math
+E[X] = \underbrace{p + p + \dots + p}_{n} = np \qquad \text{Var}(X) = \underbrace{p(1-p) + \dots + p(1-p)}_{n} = np(1-p)
+```
+
+### Derivation 2: straight from the sum over every k
+
+The key identity is $k\binom{n}{k} = n\binom{n-1}{k-1}$ (pick a team of $k$ and a captain = pick the captain first, then $k-1$ others).
+The $k = 0$ term is 0, so start at $k = 1$ and put $j = k - 1$:
+
+```math
+E[X] = \sum_{k=1}^{n} k\binom{n}{k}p^k(1-p)^{n-k}
+     = np\sum_{j=0}^{n-1}\binom{n-1}{j}p^{j}(1-p)^{(n-1)-j}
+     = np \cdot 1
+```
+
+The last sum is the total probability of a $\text{Binomial}(n-1, p)$, which is 1.
+For the variance compute $E[X(X-1)]$ the same way, using $k(k-1)\binom{n}{k} = n(n-1)\binom{n-2}{k-2}$:
+
+```math
+E[X(X-1)] = n(n-1)p^2 \;\Rightarrow\; E[X^2] = E[X(X-1)] + E[X] = n(n-1)p^2 + np
+```
+
+```math
+\text{Var}(X) = E[X^2] - (np)^2 = n^2p^2 - np^2 + np - n^2p^2 = np - np^2 = np(1-p)
+```
 
 ## 4. Worked example: spam in the inbox
 
@@ -121,10 +159,21 @@ turns into a **Poisson** with rate $\lambda = np$. That is the next page.
 
 ## 6. Where it shows up in ML
 
-- **Accuracy on a test set**: the number of correct predictions out of $n$ is binomial, which is why a test-set accuracy has an error bar (see [Confidence level](02-01-05-confidence-level.md)).
+- **Accuracy on a test set**: the number of correct predictions out of $n$ is binomial, which is why a test-set accuracy has an error bar (see [Confidence level](02-01-07-confidence-level.md)).
 - **A/B tests** compare two binomial click rates.
 - **Logistic regression** models $p$ for each example; its loss (binary cross-entropy) is the negative log of the Bernoulli likelihood $p^y(1-p)^{1-y}$.
 - **Dropout** keeps each neuron with a Bernoulli coin flip, so the number kept in a layer is binomial.
+
+## 7. Case studies
+
+Each case study has a **by-hand walkthrough** (the link: problem, computation step by step, picture; no code). Read it first,
+then run the matching script in [02-03 Implementation](../02-03-implementation/README.md) to check the numbers.
+
+| # | Case study | Question | Key result |
+|---|------------|----------|------------|
+| e1 | [Spam in the next 10 emails](02-01-04-binomial-distribution-examples/02-01-04-e1.md) ([code](../02-03-implementation/02-03-04-e1.py)) | The worked example above, by hand and with SciPy; mean and variance from the sums | $E[X] = 2$, $\text{Var}(X) = 1.6$, $P(X \le 2) = 0.678$ |
+| e2 | [A classifier's test score](02-01-04-binomial-distribution-examples/02-01-04-e2.md) ([code](../02-03-implementation/02-03-04-e2.py)) | A model that is truly 85% accurate is scored on 200 cases. How far can its score wander? Do two equally good models look different? | 95% of runs land between 80% and 90%; two equal models differ by 3+ points in about 44% of runs |
+| e3 | [Airline overbooking](02-01-04-binomial-distribution-examples/02-01-04-e3.md) ([code](../02-03-implementation/02-03-04-e3.py)) | 100 seats, each passenger shows up with $p = 0.92$. How many tickets to sell? Uses $E[\max(X - 100, 0)]$ for the expected number bumped | 104 tickets keeps $P(\text{overbooked}) < 5\%$; 107 maximises expected profit |
 
 ## Summary
 
@@ -138,4 +187,4 @@ turns into a **Poisson** with rate $\lambda = np$. That is the next page.
 
 ---
 
-**Back:** [← Gaussian distribution](02-01-02-gaussian-distribution.md) · **Next:** [Poisson distribution →](02-01-04-poisson-distribution.md)
+**Back:** [← Gaussian distribution](02-01-03-gaussian-distribution.md) · **Next:** [Poisson distribution →](02-01-05-poisson-distribution.md)
