@@ -81,6 +81,8 @@ df = pd.DataFrame({"patient_id": np.arange(1, 10_001), "sick": sick[order]})
 Generated in: [01-e1](../02-03-implementation/02-03-01-e1.py), [01-e2](../02-03-implementation/02-03-01-e2.py), [01-e3](../02-03-implementation/02-03-01-e3.py), [02-e1](../02-03-implementation/02-03-02-e1.py), [03-e3](../02-03-implementation/02-03-03-e3.py), [05-e1](../02-03-implementation/02-03-05-e1.py), [05-e3](../02-03-implementation/02-03-05-e3.py), [06-e2](../02-03-implementation/02-03-06-e2.py), [06-e3](../02-03-implementation/02-03-06-e3.py), [07-e2](../02-03-implementation/02-03-07-e2.py).
 The simulations that check a result use their own generator, often with another seed.
 
+**Supplementary:** [02-03-s1-random-data.py](../02-03-implementation/02-03-s1-random-data.py) draws from eight distributions with one seeded generator, prints a summary table for each (mean, variance, percentiles, skewness, kurtosis, 90/95/99% confidence intervals, next to the theory), plots them against their pdf / pmf and saves the draws to CSV ([section in the 02-03 README](../02-03-implementation/README.md#supplementary-s1-generating-random-data-for-different-distributions)).
+
 ```python
 rng = np.random.default_rng(0)                   # same seed -> same numbers every run
 

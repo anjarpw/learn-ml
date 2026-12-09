@@ -29,6 +29,8 @@ How both are used in code: [02-02 Libraries, sections 2 and 8](../../02-02-lib/R
 
 `make_data.py` rebuilds these CSV files (`python make_data.py`, seed 2026). You never need to run it: the files are already here.
 
+**Supplementary:** [02-03-s1-random-data.csv](02-03-s1-random-data.csv) (1,000 rows, 9 columns) is written by [02-03-s1-random-data.py](../02-03-s1-random-data.py): the first 1,000 seeded draws of eight distributions, as an example of saving generated data.
+
 ## Datasets generated in the script (seed 42)
 
 | Script | Dataset |

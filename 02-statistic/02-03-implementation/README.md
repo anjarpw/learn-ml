@@ -40,6 +40,8 @@ Every script:
 | 7-e2 | Confidence level | Is model B really better than model A? | [02-01-07-e2.md](../02-01-theory/02-01-07-confidence-level-examples/02-01-07-e2.md) | [02-03-07-e2.py](02-03-07-e2.py) | generated in the script (2,000 rows, seed 42) |
 | 7-e3 | Confidence level | A small sample with unknown sigma (the t interval) | [02-01-07-e3.md](../02-01-theory/02-01-07-confidence-level-examples/02-01-07-e3.md) | [02-03-07-e3.py](02-03-07-e3.py) | [02-03-07-e3-batteries.csv](data/02-03-07-e3-batteries.csv) |
 
+**Supplementary** (not paired with a theory page): [s1. Generating random data for different distributions](#supplementary-s1-generating-random-data-for-different-distributions), script [02-03-s1-random-data.py](02-03-s1-random-data.py).
+
 ## How to run
 
 ### 1. Check Python and install the libraries
@@ -89,6 +91,7 @@ python 02-03-06-e3.py
 python 02-03-07-e1.py
 python 02-03-07-e2.py
 python 02-03-07-e3.py
+python 02-03-s1-random-data.py     # supplementary
 ```
 
 The simulations use a fixed random seed, so you get the same numbers as below every time.
@@ -1034,6 +1037,267 @@ coverage using z with s: 0.9198
 coverage using t with s: 0.9512
 plot saved to 02-03-07-e3.png
 ```
+
+## Supplementary s1. Generating random data for different distributions
+
+> **Supplementary.** This is not a case study and has no by-hand walkthrough. It shows how the generated datasets in the
+> case studies are made, so you can make your own practice data, and how to describe a dataset with summary statistics.
+> Read [02-02 Libraries, section 2](../02-02-lib/README.md#2-numpy-random-numbers) first.
+
+**Script:** [02-03-s1-random-data.py](02-03-s1-random-data.py). It:
+
+1. Makes **one** generator, `rng = np.random.default_rng(42)`, and draws 100,000 values from each of eight distributions:
+   normal, uniform, exponential, log-normal, Bernoulli, binomial, Poisson and Student t,
+2. Prints a **summary table for each distribution**, every statistic next to its theoretical value from `scipy.stats`
+   (`d.mean()`, `d.var()`, `d.median()`, `d.ppf(q)`, `d.support()`, `d.stats(moments="sk")`):
+
+   | Statistic | What it tells you | Code |
+   |-----------|-------------------|------|
+   | mean, variance, standard deviation | centre and spread | `x.mean()`, `x.var(ddof=1)`, `x.std(ddof=1)` |
+   | median, mode | the middle value; the most common value (discrete only) | `np.median(x)`, `np.unique(x, return_counts=True)` |
+   | minimum, maximum | the range seen (theory: the support, often infinite) | `x.min()`, `x.max()` |
+   | percentiles 5, 25, 50, 75, 95 | where 5%, 25%, ... of the data lie below | `np.percentile(x, [5, 25, 50, 75, 95])` |
+   | IQR = P75 - P25 | spread of the middle half, robust to outliers | from the percentiles |
+   | skewness, excess kurtosis | asymmetry and tail weight (0 and 0 for a Gaussian) | `stats.skew(x)`, `stats.kurtosis(x)` |
+   | **90%, 95% and 99% confidence intervals** for the mean | $\bar x \pm t \cdot s/\sqrt n$, side by side so the widening is visible; each says whether it contains the true mean | `stats.t.ppf((1 + level) / 2, n - 1)` |
+
+3. Shows that a CI from only 100 draws is far wider than one from 100,000,
+4. Shows that the same seed gives the same draws again, and another seed gives different ones,
+5. Plots each histogram on top of the theoretical pdf (continuous) or pmf (discrete),
+6. Saves the first 1,000 draws of each distribution to [data/02-03-s1-random-data.csv](data/02-03-s1-random-data.csv) with `DataFrame.to_csv`, and reads it back with `pd.read_csv`.
+
+Other summaries you will meet: the **standard error** $s/\sqrt n$ (printed with the CIs), the **coefficient of variation**
+$s/\bar x$ (spread relative to the mean), and `stats.describe(x)`, which returns n, min/max, mean, variance, skewness and kurtosis in one call.
+
+NumPy and SciPy name the parameters differently. These are the pairs the script uses:
+
+| Distribution | NumPy draw | Matching `scipy.stats` object | Mean, variance |
+|--------------|------------|-------------------------------|----------------|
+| Gaussian | `rng.normal(170, 10, n)` (mean, **sd**) | `stats.norm(170, 10)` | $\mu$, $\sigma^2$ |
+| Uniform | `rng.uniform(0, 10, n)` (low, high) | `stats.uniform(loc=0, scale=10)` (scale = high - low) | $(a+b)/2$, $(b-a)^2/12$ |
+| Exponential | `rng.exponential(5, n)` (scale = mean) | `stats.expon(scale=5)` | $\beta$, $\beta^2$ |
+| Log-normal | `rng.lognormal(np.log(300), 0.6, n)` (mean, sd **of the log**) | `stats.lognorm(0.6, scale=300)` | $e^{m + s^2/2}$, $(e^{s^2} - 1)e^{2m + s^2}$ |
+| Bernoulli | `rng.binomial(1, 0.3, n)` | `stats.bernoulli(0.3)` | $p$, $p(1-p)$ |
+| Binomial | `rng.binomial(10, 0.2, n)` | `stats.binom(10, 0.2)` | $np$, $np(1-p)$ |
+| Poisson | `rng.poisson(4, n)` | `stats.poisson(4)` | $\lambda$, $\lambda$ |
+| Student t | `rng.standard_t(5, n)` | `stats.t(5)` | 0, $\nu/(\nu-2)$ |
+
+![Seeded random draws against the theoretical curves](02-03-s1-random-data.png)
+
+**Run it**
+
+```bash
+python 02-03-s1-random-data.py
+```
+
+Expected output:
+
+```text
+100,000 draws each, seed 42
+
+distribution          mean   formula        var    formula
+normal_170_10      169.958   170.000    100.743    100.000
+uniform_0_10         4.990     5.000      8.339      8.333
+exponential_5        4.994     5.000     25.065     25.000
+lognormal_300      358.892   359.165  55030.827  55899.342
+bernoulli_0.3        0.298     0.300      0.209      0.210
+binomial_10_0.2      2.002     2.000      1.592      1.600
+poisson_4            4.003     4.000      4.018      4.000
+student_t_5         -0.001     0.000      1.648      1.667
+
+=== normal_170_10 (continuous, n = 100,000) ===
+statistic                          sample         theory
+mean                             169.9577       170.0000
+variance                         100.7430       100.0000
+standard deviation                10.0371        10.0000
+median                           169.9100       170.0000
+minimum                          126.1089           -inf
+maximum                          220.0724            inf
+percentile 5                     153.4165       153.5515
+percentile 25                    163.2148       163.2551
+percentile 50                    169.9100       170.0000
+percentile 75                    176.6967       176.7449
+percentile 95                    186.4649       186.4485
+IQR (P75 - P25)                   13.4818        13.4898
+skewness                           0.0068         0.0000
+excess kurtosis                    0.0228         0.0000
+confidence intervals for the mean (SE = s / sqrt(n) = 0.0317, true mean 170.0000):
+  90%: t = 1.645, [169.9055, 170.0099], width 0.1044, contains the true mean
+  95%: t = 1.960, [169.8955, 170.0199], width 0.1244, contains the true mean
+  99%: t = 2.576, [169.8759, 170.0394], width 0.1635, contains the true mean
+
+=== uniform_0_10 (continuous, n = 100,000) ===
+statistic                          sample         theory
+mean                               4.9901         5.0000
+variance                           8.3388         8.3333
+standard deviation                 2.8877         2.8868
+median                             4.9752         5.0000
+minimum                            0.0002         0.0000
+maximum                           10.0000        10.0000
+percentile 5                       0.5092         0.5000
+percentile 25                      2.4776         2.5000
+percentile 50                      4.9752         5.0000
+percentile 75                      7.4927         7.5000
+percentile 95                      9.4997         9.5000
+IQR (P75 - P25)                    5.0151         5.0000
+skewness                           0.0086         0.0000
+excess kurtosis                   -1.2020        -1.2000
+confidence intervals for the mean (SE = s / sqrt(n) = 0.0091, true mean 5.0000):
+  90%: t = 1.645, [4.9751, 5.0051], width 0.0300, contains the true mean
+  95%: t = 1.960, [4.9722, 5.0080], width 0.0358, contains the true mean
+  99%: t = 2.576, [4.9666, 5.0136], width 0.0470, contains the true mean
+
+=== exponential_5 (continuous, n = 100,000) ===
+statistic                          sample         theory
+mean                               4.9938         5.0000
+variance                          25.0647        25.0000
+standard deviation                 5.0065         5.0000
+median                             3.4468         3.4657
+minimum                            0.0002         0.0000
+maximum                           61.3059            inf
+percentile 5                       0.2641         0.2565
+percentile 25                      1.4486         1.4384
+percentile 50                      3.4468         3.4657
+percentile 75                      6.9180         6.9315
+percentile 95                     14.9317        14.9787
+IQR (P75 - P25)                    5.4693         5.4931
+skewness                           2.0316         2.0000
+excess kurtosis                    6.2136         6.0000
+confidence intervals for the mean (SE = s / sqrt(n) = 0.0158, true mean 5.0000):
+  90%: t = 1.645, [4.9677, 5.0198], width 0.0521, contains the true mean
+  95%: t = 1.960, [4.9627, 5.0248], width 0.0621, contains the true mean
+  99%: t = 2.576, [4.9530, 5.0345], width 0.0816, contains the true mean
+
+=== lognormal_300 (continuous, n = 100,000) ===
+statistic                          sample         theory
+mean                             358.8916       359.1652
+variance                      55,030.8273    55,899.3416
+standard deviation               234.5865       236.4304
+median                           299.9736       300.0000
+minimum                           23.6391         0.0000
+maximum                        3,605.8841            inf
+percentile 5                     111.1878       111.8177
+percentile 25                    200.8598       200.1543
+percentile 50                    299.9736       300.0000
+percentile 75                    449.2948       449.6531
+percentile 95                    803.0947       804.8812
+IQR (P75 - P25)                  248.4350       249.4988
+skewness                           2.1495         2.2601
+excess kurtosis                    8.6539        10.2734
+confidence intervals for the mean (SE = s / sqrt(n) = 0.7418, true mean 359.1652):
+  90%: t = 1.645, [357.6714, 360.1118], width 2.4404, contains the true mean
+  95%: t = 1.960, [357.4376, 360.3456], width 2.9079, contains the true mean
+  99%: t = 2.576, [356.9807, 360.8025], width 3.8217, contains the true mean
+
+=== bernoulli_0.3 (discrete, n = 100,000) ===
+statistic                          sample         theory
+mean                               0.2980         0.3000
+variance                           0.2092         0.2100
+standard deviation                 0.4574         0.4583
+median                             0.0000         0.0000
+mode (most common value)           0.0000         0.0000
+minimum                            0.0000         0.0000
+maximum                            1.0000         1.0000
+percentile 5                       0.0000         0.0000
+percentile 25                      0.0000         0.0000
+percentile 50                      0.0000         0.0000
+percentile 75                      1.0000         1.0000
+percentile 95                      1.0000         1.0000
+IQR (P75 - P25)                    1.0000         1.0000
+skewness                           0.8834         0.8729
+excess kurtosis                   -1.2195        -1.2381
+confidence intervals for the mean (SE = s / sqrt(n) = 0.0014, true mean 0.3000):
+  90%: t = 1.645, [0.2956, 0.3003], width 0.0048, contains the true mean
+  95%: t = 1.960, [0.2951, 0.3008], width 0.0057, contains the true mean
+  99%: t = 2.576, [0.2942, 0.3017], width 0.0075, contains the true mean
+
+=== binomial_10_0.2 (discrete, n = 100,000) ===
+statistic                          sample         theory
+mean                               2.0023         2.0000
+variance                           1.5919         1.6000
+standard deviation                 1.2617         1.2649
+median                             2.0000         2.0000
+mode (most common value)           2.0000         2.0000
+minimum                            0.0000         0.0000
+maximum                            9.0000        10.0000
+percentile 5                       0.0000         0.0000
+percentile 25                      1.0000         1.0000
+percentile 50                      2.0000         2.0000
+percentile 75                      3.0000         3.0000
+percentile 95                      4.0000         4.0000
+IQR (P75 - P25)                    2.0000         2.0000
+skewness                           0.4741         0.4743
+excess kurtosis                    0.0390         0.0250
+confidence intervals for the mean (SE = s / sqrt(n) = 0.0040, true mean 2.0000):
+  90%: t = 1.645, [1.9958, 2.0089], width 0.0131, contains the true mean
+  95%: t = 1.960, [1.9945, 2.0102], width 0.0156, contains the true mean
+  99%: t = 2.576, [1.9921, 2.0126], width 0.0206, contains the true mean
+
+=== poisson_4 (discrete, n = 100,000) ===
+statistic                          sample         theory
+mean                               4.0034         4.0000
+variance                           4.0180         4.0000
+standard deviation                 2.0045         2.0000
+median                             4.0000         4.0000
+mode (most common value)           3.0000         3.0000
+minimum                            0.0000         0.0000
+maximum                           15.0000            inf
+percentile 5                       1.0000         1.0000
+percentile 25                      3.0000         3.0000
+percentile 50                      4.0000         4.0000
+percentile 75                      5.0000         5.0000
+percentile 95                      8.0000         8.0000
+IQR (P75 - P25)                    2.0000         2.0000
+skewness                           0.5076         0.5000
+excess kurtosis                    0.2574         0.2500
+confidence intervals for the mean (SE = s / sqrt(n) = 0.0063, true mean 4.0000):
+  90%: t = 1.645, [3.9930, 4.0138], width 0.0209, contains the true mean
+  95%: t = 1.960, [3.9910, 4.0158], width 0.0248, contains the true mean
+  99%: t = 2.576, [3.9871, 4.0197], width 0.0327, contains the true mean
+
+=== student_t_5 (continuous, n = 100,000) ===
+statistic                          sample         theory
+mean                              -0.0008         0.0000
+variance                           1.6482         1.6667
+standard deviation                 1.2838         1.2910
+median                             0.0010         0.0000
+minimum                          -20.3539           -inf
+maximum                           14.2513            inf
+percentile 5                      -2.0136        -2.0150
+percentile 25                     -0.7311        -0.7267
+percentile 50                      0.0010         0.0000
+percentile 75                      0.7243         0.7267
+percentile 95                      2.0086         2.0150
+IQR (P75 - P25)                    1.4554         1.4534
+skewness                          -0.0264         0.0000
+excess kurtosis                    4.5014         6.0000
+confidence intervals for the mean (SE = s / sqrt(n) = 0.0041, true mean 0.0000):
+  90%: t = 1.645, [-0.0075, 0.0059], width 0.0134, contains the true mean
+  95%: t = 1.960, [-0.0088, 0.0071], width 0.0159, contains the true mean
+  99%: t = 2.576, [-0.0113, 0.0096], width 0.0209, contains the true mean
+
+normal_170_10, first 100 draws only: 95% CI [167.96, 171.04], width 3.08, 24.8x wider than with all 100,000 draws (expected about sqrt(1000) = 31.6x; the small sample's own sd moves it)
+
+first 3 normal draws: [173.047 159.6   177.505]  again with seed 42: [173.047 159.6   177.505]
+different seed (7)  : [170.012 172.987 167.259]
+
+saved data/02-03-s1-random-data.csv: 1000 rows x 9 columns
+ row  normal_170_10  uniform_0_10  exponential_5  lognormal_300  bernoulli_0.3  binomial_10_0.2  poisson_4  student_t_5
+   1       173.0472        4.6538         5.7360      1244.1250              0                0          4      -0.0511
+   2       159.6002        9.8208         0.8204       140.4766              0                2          2       0.3567
+   3       177.5045        9.9197         1.4741       327.4807              0                1          2       0.8229
+read back, mean of poisson_4 over 1,000 rows: 4.028
+plot saved to 02-03-s1-random-data.png
+```
+
+What to notice:
+
+- With 100,000 draws the sample mean, variance and percentiles land within about 1% of the theory.
+- Skewness and kurtosis are the noisiest. For the heavy-tailed log-normal and Student t, the sample kurtosis is clearly
+  below the theory (8.7 vs 10.3, 4.5 vs 6.0), because a few extreme draws decide it.
+- The 99% interval is always the widest and the 90% the narrowest. All 24 intervals here contain the true mean, but
+  over many runs about 1 in 10 of the 90% intervals would miss it.
+- Poisson(4) has two modes, 3 and 4 (equal probability); the code reports the first.
 
 ---
 
