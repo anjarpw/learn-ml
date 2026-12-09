@@ -6,7 +6,7 @@ its key parameters, and which scripts use it. Read the [theory](../02-01-theory/
 Install once:
 
 ```bash
-python -m pip install numpy scipy matplotlib pandas
+python -m pip install numpy scipy matplotlib pandas seaborn
 ```
 
 Every script starts with these imports:
@@ -18,6 +18,7 @@ from scipy import stats, integrate    # distributions, numerical integrals
 import matplotlib
 matplotlib.use("Agg")                 # draw into a file, open no window
 import matplotlib.pyplot as plt       # plots
+import seaborn as sns                 # statistical plots: heatmap, boxplot, regplot (topics 09-14)
 ```
 
 | Library | What it does here | Section |
@@ -27,7 +28,10 @@ import matplotlib.pyplot as plt       # plots
 | `scipy.integrate` | numerical integrals, e.g. $E[X] = \int x f(x)\,dx$ | [5](#5-scipyintegratequad-integrals) |
 | Matplotlib | histograms, bar charts, lines, saved as `.png` | [6](#6-matplotlib-plots) |
 | Python standard library | `math.comb`, `math.factorial`, `itertools.product` | [7](#7-python-standard-library) |
-| pandas | read a CSV file, count and group rows | [8](#8-pandas-reading-the-data) |
+| pandas | read a CSV file, count and group rows, describe, missing values, correlation matrix, dummies | [8](#8-pandas-reading-the-data) |
+| `scipy.stats` tests | t-tests, chi-square, ANOVA, Tukey, correlation tests, normality and equal-variance checks | [9](#9-scipystats-hypothesis-tests) |
+| regression | `stats.linregress`, `np.polyfit`, `np.linalg.lstsq` | [10](#10-linear-regression-linregress-polyfit-lstsq) |
+| seaborn | heatmap, boxplot, stripplot, histplot, pointplot, regplot | [11](#11-seaborn-statistical-plots) |
 
 ---
 
@@ -263,7 +267,126 @@ df.groupby("model").correct.agg(["sum", "count", "mean"])   # one summary row pe
 | `pd.crosstab(a, b, margins=True)` | two columns; `margins` adds totals | [01-e1](../02-03-implementation/02-03-01-e1.py), [01-e3](../02-03-implementation/02-03-01-e3.py) |
 | `df.groupby(col).other.agg([...])` | the grouping column, the summaries | [07-e2](../02-03-implementation/02-03-07-e2.py), [01-e3](../02-03-implementation/02-03-01-e3.py) |
 
+For exploring a data set ([EDA](../02-01-theory/02-01-14-eda.md)):
+
+```python
+df.describe()                         # count, mean, std, min, quartiles, max of every numeric column
+df.isna().sum()                       # missing values per column
+df.score.quantile([0.25, 0.75])       # quartiles, for the IQR rule
+df.col = df.col.fillna(df.col.median())   # fill missing values with the median
+df[["a", "b", "c"]].corr()            # Pearson correlation matrix; method="spearman" for Spearman
+df.x.rank()                           # ranks (ties get the average rank), as Spearman uses
+pd.get_dummies(df[["school", "x"]], drop_first=True, dtype=float)   # categories -> 0/1 columns, one fewer than categories
+```
+
+| Function | Key parameters | Used in |
+|----------|----------------|---------|
+| `df.describe()` | numeric columns by default | [13-e2](../02-03-implementation/02-03-13-e2.py), [14-e1](../02-03-implementation/02-03-14-e1.py) |
+| `df.isna().sum()`, `.fillna(value)` | | [14-e1](../02-03-implementation/02-03-14-e1.py), [14-e2](../02-03-implementation/02-03-14-e2.py), [14-e3](../02-03-implementation/02-03-14-e3.py) |
+| `.quantile(q)`, `.median()` | `q` can be a list | [14-e1](../02-03-implementation/02-03-14-e1.py) |
+| `df.corr(method)` | `"pearson"` (default) or `"spearman"` | [12-e3](../02-03-implementation/02-03-12-e3.py), [14-e1](../02-03-implementation/02-03-14-e1.py) |
+| `.rank()` | | [12-e2](../02-03-implementation/02-03-12-e2.py) |
+| `pd.get_dummies(df, drop_first=True, dtype=float)` | `drop_first` leaves out the baseline category | [14-e3](../02-03-implementation/02-03-14-e3.py) |
+| `pd.crosstab(a, b)` | a contingency table for the chi-square test | [10-e2](../02-03-implementation/02-03-10-e2.py), [14-e2](../02-03-implementation/02-03-14-e2.py) |
+
 Note: pandas `.var()` and `.std()` divide by $n-1$ (sample), NumPy's by $n$ unless you pass `ddof=1`.
+
+
+---
+
+## 9. scipy.stats: hypothesis tests
+
+Every test returns a result object with `.statistic` and `.pvalue` (some also `.df` and `.confidence_interval(0.95)`).
+Compare `.pvalue` with $\alpha$ ([hypothesis testing](../02-01-theory/02-01-08-hypothesis-testing.md)).
+
+```python
+stats.binomtest(k=62, n=100, p=0.5, alternative="two-sided")   # exact test for a proportion
+stats.ttest_1samp(x, popmean=500)                  # one-sample t-test
+stats.ttest_1samp(x, 500, alternative="less")      # one-sided: H1 mean < 500
+stats.ttest_ind(b, a, equal_var=False)             # two-sample t-test, Welch (False) or Student (True)
+stats.ttest_rel(before, after)                     # paired t-test = one-sample test on the differences
+stats.chisquare(observed, expected, ddof=1)        # goodness of fit; ddof = parameters estimated
+chi2, p, dof, expected = stats.chi2_contingency(table)   # independence, table of counts
+stats.f_oneway(g1, g2, g3)                         # one-way ANOVA
+stats.tukey_hsd(g1, g2, g3)                        # which pairs differ after ANOVA
+stats.pearsonr(x, y), stats.spearmanr(x, y)        # correlation and its test of rho = 0
+stats.shapiro(x), stats.levene(a, b)               # normality, equal variances
+```
+
+| Function | Key parameters | Used in |
+|----------|----------------|---------|
+| `stats.binomtest(k, n, p, alternative)` | `alternative`: `"two-sided"`, `"greater"`, `"less"` | [08-e1](../02-03-implementation/02-03-08-e1.py) |
+| `stats.ttest_1samp(x, popmean, alternative)` | | [09-e1](../02-03-implementation/02-03-09-e1.py), [09-e3](../02-03-implementation/02-03-09-e3.py) |
+| `stats.ttest_ind(a, b, equal_var)` | `equal_var=False` for Welch (safer default) | [09-e2](../02-03-implementation/02-03-09-e2.py), [09-e3](../02-03-implementation/02-03-09-e3.py), [11-e2](../02-03-implementation/02-03-11-e2.py), [14-e2](../02-03-implementation/02-03-14-e2.py) |
+| `stats.ttest_rel(a, b)` | the two arrays must be paired, same order | [09-e3](../02-03-implementation/02-03-09-e3.py) |
+| `stats.chisquare(f_obs, f_exp, ddof)` | expected counts must add up to the same total | [10-e1](../02-03-implementation/02-03-10-e1.py), [10-e3](../02-03-implementation/02-03-10-e3.py) |
+| `stats.chi2_contingency(table, correction)` | `correction=True` (default) applies Yates to 2 × 2 tables | [10-e2](../02-03-implementation/02-03-10-e2.py), [14-e2](../02-03-implementation/02-03-14-e2.py) |
+| `stats.f_oneway(*groups)` | one array per group | [11-e1](../02-03-implementation/02-03-11-e1.py), [11-e2](../02-03-implementation/02-03-11-e2.py), [11-e3](../02-03-implementation/02-03-11-e3.py), [14-e2](../02-03-implementation/02-03-14-e2.py) |
+| `stats.tukey_hsd(*groups)` | `.pvalue[i, j]`, `.confidence_interval(0.95)` | [11-e3](../02-03-implementation/02-03-11-e3.py), [14-e2](../02-03-implementation/02-03-14-e2.py) |
+| `stats.pearsonr(x, y)`, `stats.spearmanr(x, y)` | `.statistic` is r or rho | [12-e1](../02-03-implementation/02-03-12-e1.py), [12-e2](../02-03-implementation/02-03-12-e2.py), [12-e3](../02-03-implementation/02-03-12-e3.py), [14-e2](../02-03-implementation/02-03-14-e2.py) |
+| `stats.shapiro(x)` | normality; small p = not normal | [09-e1](../02-03-implementation/02-03-09-e1.py), [13-e2](../02-03-implementation/02-03-13-e2.py), [14-e3](../02-03-implementation/02-03-14-e3.py) |
+| `stats.levene(*groups)` | equal variances; small p = different spreads | [09-e2](../02-03-implementation/02-03-09-e2.py), [11-e3](../02-03-implementation/02-03-11-e3.py) |
+| `stats.probplot(x, plot=ax)` | Q–Q plot against the normal | [14-e3](../02-03-implementation/02-03-14-e3.py) |
+| `stats.t`, `stats.chi2`, `stats.f` | distributions for critical values: `.ppf(0.975, df)`, p-values: `.sf(x, df)` | [09-e1](../02-03-implementation/02-03-09-e1.py), [10-e1](../02-03-implementation/02-03-10-e1.py), [11-e1](../02-03-implementation/02-03-11-e1.py), [12-e1](../02-03-implementation/02-03-12-e1.py) |
+
+## 10. Linear regression: linregress, polyfit, lstsq
+
+```python
+lr = stats.linregress(x, y)       # one feature
+lr.slope, lr.intercept, lr.rvalue, lr.pvalue, lr.stderr    # stderr = SE of the slope
+np.polyfit(x, y, 1)               # [slope, intercept]; degree 2 would fit a parabola
+
+X = np.column_stack([np.ones(n), x1, x2, x3])   # column of 1s for the intercept
+b, *_ = np.linalg.lstsq(X, y, rcond=None)       # least squares coefficients
+resid = y - X @ b
+s2 = resid @ resid / (n - X.shape[1])           # residual variance
+se = np.sqrt(np.diag(s2 * np.linalg.inv(X.T @ X)))   # standard errors of b
+```
+
+| Function | Key parameters | Used in |
+|----------|----------------|---------|
+| `stats.linregress(x, y)` | returns slope, intercept, rvalue, pvalue, stderr, intercept_stderr | [13-e1](../02-03-implementation/02-03-13-e1.py), [13-e2](../02-03-implementation/02-03-13-e2.py), [13-e3](../02-03-implementation/02-03-13-e3.py), [14-e3](../02-03-implementation/02-03-14-e3.py) |
+| `np.polyfit(x, y, deg)` | `deg=1` for a line; coefficients highest power first | [13-e1](../02-03-implementation/02-03-13-e1.py) |
+| `np.linalg.lstsq(X, y, rcond=None)` | `X` must include the column of 1s | [13-e3](../02-03-implementation/02-03-13-e3.py), [14-e3](../02-03-implementation/02-03-14-e3.py) |
+| `np.linalg.inv(A)` | for $(X^\top X)^{-1}$ in the standard errors | [13-e3](../02-03-implementation/02-03-13-e3.py), [14-e3](../02-03-implementation/02-03-14-e3.py) |
+| `np.corrcoef(x, y)` | 2 × 2 correlation matrix; `[0, 1]` is r | [12-e1](../02-03-implementation/02-03-12-e1.py), [13-e1](../02-03-implementation/02-03-13-e1.py) |
+
+## 11. seaborn: statistical plots
+
+seaborn draws on top of Matplotlib and understands pandas DataFrames: pass `data=df` and column names. Every function
+takes `ax=` so it fits into `plt.subplots`, and the figure is saved with `fig.savefig` as before.
+
+```python
+import seaborn as sns
+corr = df[["size_m2", "rooms", "price_k"]].corr()
+sns.heatmap(corr, annot=True, fmt=".2f", cmap="RdBu_r", vmin=-1, vmax=1, center=0, square=True, ax=ax)
+sns.heatmap(counts, annot=True, fmt="d", cmap="Blues", ax=ax)          # a table of counts
+
+sns.boxplot(data=df, x="courier", y="hours", ax=ax)                    # one box per group
+sns.stripplot(data=df, x="courier", y="hours", color="k", size=3, ax=ax)   # every point on top
+sns.histplot(df.score, kde=True, ax=ax)                                # histogram + smooth density
+sns.pointplot(data=df, x="school", y="score", errorbar=("ci", 95), ax=ax)  # group means with 95% CIs
+sns.regplot(data=df, x="study_hours", y="score", scatter_kws={"s": 8}, ax=ax)   # scatter + fitted line
+```
+
+**`sns.heatmap`** colours each cell of a matrix. The parameters that matter:
+
+| Parameter | Meaning |
+|---|---|
+| `annot=True`, `fmt=".2f"` | write the value in each cell, with this format (`"d"` for integer counts) |
+| `cmap` | colour map: `"RdBu_r"` (red positive, blue negative) for correlations, `"Blues"` for counts |
+| `vmin=-1, vmax=1, center=0` | fix the colour scale so 0 is white and ±1 are the strongest colours |
+| `square=True` | square cells |
+| `ax=` | the panel to draw in |
+
+| Function | Shows | Used in |
+|----------|-------|---------|
+| `sns.heatmap` | a matrix as colours: correlations, counts, residuals | [10-e2](../02-03-implementation/02-03-10-e2.py), [12-e3](../02-03-implementation/02-03-12-e3.py), [14-e1](../02-03-implementation/02-03-14-e1.py) |
+| `sns.boxplot` | median, quartiles, IQR whiskers and outliers per group | [09-e2](../02-03-implementation/02-03-09-e2.py), [11-e3](../02-03-implementation/02-03-11-e3.py), [14-e1](../02-03-implementation/02-03-14-e1.py), [14-e2](../02-03-implementation/02-03-14-e2.py) |
+| `sns.stripplot` | every value as a dot per group | [09-e2](../02-03-implementation/02-03-09-e2.py), [11-e1](../02-03-implementation/02-03-11-e1.py), [11-e3](../02-03-implementation/02-03-11-e3.py) |
+| `sns.histplot(x, kde=True)` | a histogram, optionally with a smooth density | [14-e1](../02-03-implementation/02-03-14-e1.py) |
+| `sns.pointplot(errorbar=("ci", 95))` | group means with confidence intervals | [14-e2](../02-03-implementation/02-03-14-e2.py) |
+| `sns.regplot` | scatter plot with the least squares line and its band | [14-e2](../02-03-implementation/02-03-14-e2.py) |
 
 ---
 

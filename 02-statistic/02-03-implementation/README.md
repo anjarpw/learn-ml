@@ -4,9 +4,9 @@ Code for the case studies of [02-01 Probability and statistics theory](../02-01-
 The functions used here are explained briefly in [02-02 Libraries](../02-02-lib/README.md).
 
 **Read the by-hand walkthrough first, then run the script.** Every case study has two files with matching numbers:
-`02-01-theory/<topic page>-examples/02-01-0N-eK.md` explains the problem and the computation step by step (no code), and
-`02-03-implementation/02-03-0N-eK.py` (this folder) does the same computation in Python and checks it by simulation.
-**N** is the theory page (1 Bayes, 2 expectation, 3 Gaussian, 4 binomial, 5 Poisson, 6 skewness and kurtosis, 7 confidence level), **K** is the case study (e1, e2, e3).
+`02-01-theory/<topic page>-examples/02-01-NN-eK.md` explains the problem and the computation step by step (no code), and
+`02-03-implementation/02-03-NN-eK.py` (this folder) does the same computation in Python and checks it by simulation.
+**NN** is the theory page (01 Bayes, 02 expectation, 03 Gaussian, 04 binomial, 05 Poisson, 06 skewness and kurtosis, 07 confidence level, 08 hypothesis testing, 09 t-tests, 10 chi-square, 11 ANOVA, 12 correlation, 13 linear regression, 14 EDA), **K** is the case study (e1, e2, e3).
 
 Every script:
 
@@ -39,6 +39,27 @@ Every script:
 | 7-e1 | Confidence level | Average height, and what 95% means | [02-01-07-e1.md](../02-01-theory/02-01-07-confidence-level-examples/02-01-07-e1.md) | [02-03-07-e1.py](02-03-07-e1.py) | [02-03-07-e1-sample.csv](data/02-03-07-e1-sample.csv) |
 | 7-e2 | Confidence level | Is model B really better than model A? | [02-01-07-e2.md](../02-01-theory/02-01-07-confidence-level-examples/02-01-07-e2.md) | [02-03-07-e2.py](02-03-07-e2.py) | generated in the script (2,000 rows, seed 42) |
 | 7-e3 | Confidence level | A small sample with unknown sigma (the t interval) | [02-01-07-e3.md](../02-01-theory/02-01-07-confidence-level-examples/02-01-07-e3.md) | [02-03-07-e3.py](02-03-07-e3.py) | [02-03-07-e3-batteries.csv](data/02-03-07-e3-batteries.csv) |
+| 8-e1 | Hypothesis testing | Is this coin fair? | [02-01-08-e1.md](../02-01-theory/02-01-08-hypothesis-testing-examples/02-01-08-e1.md) | [02-03-08-e1.py](02-03-08-e1.py) | [02-03-08-e1-coin-flips.csv](data/02-03-08-e1-coin-flips.csv) |
+| 8-e2 | Hypothesis testing | Type I errors: false alarms in A/A tests | [02-01-08-e2.md](../02-01-theory/02-01-08-hypothesis-testing-examples/02-01-08-e2.md) | [02-03-08-e2.py](02-03-08-e2.py) | generated in the script (10,000 experiments × 2 groups × 1,000 visitors, seed 42) |
+| 8-e3 | Hypothesis testing | Type II errors and power: a filling machine | [02-01-08-e3.md](../02-01-theory/02-01-08-hypothesis-testing-examples/02-01-08-e3.md) | [02-03-08-e3.py](02-03-08-e3.py) | [02-03-08-e3-bags.csv](data/02-03-08-e3-bags.csv) |
+| 9-e1 | T-tests | One-sample t-test: are the cereal boxes underfilled? | [02-01-09-e1.md](../02-01-theory/02-01-09-t-tests-examples/02-01-09-e1.md) | [02-03-09-e1.py](02-03-09-e1.py) | [02-03-09-e1-cereal-boxes.csv](data/02-03-09-e1-cereal-boxes.csv) |
+| 9-e2 | T-tests | Two-sample t-test: teaching method A vs B | [02-01-09-e2.md](../02-01-theory/02-01-09-t-tests-examples/02-01-09-e2.md) | [02-03-09-e2.py](02-03-09-e2.py) | [02-03-09-e2-exam-scores.csv](data/02-03-09-e2-exam-scores.csv) |
+| 9-e3 | T-tests | Paired t-test: blood pressure before and after | [02-01-09-e3.md](../02-01-theory/02-01-09-t-tests-examples/02-01-09-e3.md) | [02-03-09-e3.py](02-03-09-e3.py) | [02-03-09-e3-blood-pressure.csv](data/02-03-09-e3-blood-pressure.csv) |
+| 10-e1 | Chi-square test | Goodness of fit: is the die fair? | [02-01-10-e1.md](../02-01-theory/02-01-10-chi-square-test-examples/02-01-10-e1.md) | [02-03-10-e1.py](02-03-10-e1.py) | [02-03-10-e1-die-rolls.csv](data/02-03-10-e1-die-rolls.csv) |
+| 10-e2 | Chi-square test | Test of independence: does the ad version change the click rate? | [02-01-10-e2.md](../02-01-theory/02-01-10-chi-square-test-examples/02-01-10-e2.md) | [02-03-10-e2.py](02-03-10-e2.py) | [02-03-10-e2-ad-clicks.csv](data/02-03-10-e2-ad-clicks.csv) |
+| 10-e3 | Chi-square test | Goodness of fit to a distribution: do hotline calls follow a Poisson? | [02-01-10-e3.md](../02-01-theory/02-01-10-chi-square-test-examples/02-01-10-e3.md) | [02-03-10-e3.py](02-03-10-e3.py) | [02-03-10-e3-hotline-calls.csv](data/02-03-10-e3-hotline-calls.csv) |
+| 11-e1 | ANOVA | One-way ANOVA by hand: three fertilisers | [02-01-11-e1.md](../02-01-theory/02-01-11-anova-examples/02-01-11-e1.md) | [02-03-11-e1.py](02-03-11-e1.py) | [02-03-11-e1-plant-growth.csv](data/02-03-11-e1-plant-growth.csv) |
+| 11-e2 | ANOVA | Why not three t-tests? The multiple-comparisons problem | [02-01-11-e2.md](../02-01-theory/02-01-11-anova-examples/02-01-11-e2.md) | [02-03-11-e2.py](02-03-11-e2.py) | generated in the script (10,000 experiments × 3 groups × 10 values, seed 42) |
+| 11-e3 | ANOVA | Four couriers, then which pairs differ? (Tukey's HSD) | [02-01-11-e3.md](../02-01-theory/02-01-11-anova-examples/02-01-11-e3.md) | [02-03-11-e3.py](02-03-11-e3.py) | [02-03-11-e3-couriers.csv](data/02-03-11-e3-couriers.csv) |
+| 12-e1 | Correlation | Pearson r by hand: study hours and exam score | [02-01-12-e1.md](../02-01-theory/02-01-12-correlation-examples/02-01-12-e1.md) | [02-03-12-e1.py](02-03-12-e1.py) | [02-03-12-e1-study-hours.csv](data/02-03-12-e1-study-hours.csv) |
+| 12-e2 | Correlation | Spearman rho: when the relation is curved or has outliers | [02-01-12-e2.md](../02-01-theory/02-01-12-correlation-examples/02-01-12-e2.md) | [02-03-12-e2.py](02-03-12-e2.py) | [02-03-12-e2-app-downloads.csv](data/02-03-12-e2-app-downloads.csv) |
+| 12-e3 | Correlation | A correlation matrix and a seaborn heatmap: house prices | [02-01-12-e3.md](../02-01-theory/02-01-12-correlation-examples/02-01-12-e3.md) | [02-03-12-e3.py](02-03-12-e3.py) | [02-03-12-e3-houses.csv](data/02-03-12-e3-houses.csv) |
+| 13-e1 | Linear regression | Least squares by hand: advertising spend and sales | [02-01-13-e1.md](../02-01-theory/02-01-13-linear-regression-examples/02-01-13-e1.md) | [02-03-13-e1.py](02-03-13-e1.py) | [02-03-13-e1-ads-sales.csv](data/02-03-13-e1-ads-sales.csv) |
+| 13-e2 | Linear regression | Fitting with linregress: how sure is the slope? (flat prices) | [02-01-13-e2.md](../02-01-theory/02-01-13-linear-regression-examples/02-01-13-e2.md) | [02-03-13-e2.py](02-03-13-e2.py) | [02-03-13-e2-flats.csv](data/02-03-13-e2-flats.csv) |
+| 13-e3 | Linear regression | Multiple regression: several features at once (house prices) | [02-01-13-e3.md](../02-01-theory/02-01-13-linear-regression-examples/02-01-13-e3.md) | [02-03-13-e3.py](02-03-13-e3.py) | [02-03-12-e3-houses.csv](data/02-03-12-e3-houses.csv) |
+| 14-e1 | Exploratory data analysis | Perform exploratory data analysis: a student data set | [02-01-14-e1.md](../02-01-theory/02-01-14-eda-examples/02-01-14-e1.md) | [02-03-14-e1.py](02-03-14-e1.py) | [02-03-14-students.csv](data/02-03-14-students.csv) |
+| 14-e2 | Exploratory data analysis | Conduct hypothesis tests on what the EDA suggested | [02-01-14-e2.md](../02-01-theory/02-01-14-eda-examples/02-01-14-e2.md) | [02-03-14-e2.py](02-03-14-e2.py) | [02-03-14-students.csv](data/02-03-14-students.csv) |
+| 14-e3 | Exploratory data analysis | Apply linear regression: predict the score from all features | [02-01-14-e3.md](../02-01-theory/02-01-14-eda-examples/02-01-14-e3.md) | [02-03-14-e3.py](02-03-14-e3.py) | [02-03-14-students.csv](data/02-03-14-students.csv) |
 
 **Supplementary** (not paired with a theory page): [s1. Generating random data for different distributions](#supplementary-s1-generating-random-data-for-different-distributions), script [02-03-s1-random-data.py](02-03-s1-random-data.py).
 
@@ -54,10 +75,10 @@ python --version
 
 On Windows, if `python` is not found or opens the Microsoft Store, use `py` instead (`py --version`) and type `py` wherever this guide says `python`.
 
-These examples need NumPy, SciPy, Matplotlib and pandas (for reading the CSV files). Install them once:
+These examples need NumPy, SciPy, Matplotlib, pandas (for reading the CSV files) and seaborn (statistical plots, topics 09–14). Install them once:
 
 ```bash
-python -m pip install numpy scipy matplotlib pandas
+python -m pip install numpy scipy matplotlib pandas seaborn
 ```
 
 ### 2. Open a terminal in this folder
@@ -91,6 +112,27 @@ python 02-03-06-e3.py
 python 02-03-07-e1.py
 python 02-03-07-e2.py
 python 02-03-07-e3.py
+python 02-03-08-e1.py
+python 02-03-08-e2.py
+python 02-03-08-e3.py
+python 02-03-09-e1.py
+python 02-03-09-e2.py
+python 02-03-09-e3.py
+python 02-03-10-e1.py
+python 02-03-10-e2.py
+python 02-03-10-e3.py
+python 02-03-11-e1.py
+python 02-03-11-e2.py
+python 02-03-11-e3.py
+python 02-03-12-e1.py
+python 02-03-12-e2.py
+python 02-03-12-e3.py
+python 02-03-13-e1.py
+python 02-03-13-e2.py
+python 02-03-13-e3.py
+python 02-03-14-e1.py
+python 02-03-14-e2.py
+python 02-03-14-e3.py
 python 02-03-s1-random-data.py     # supplementary
 ```
 
@@ -1037,6 +1079,1032 @@ coverage using z with s: 0.9198
 coverage using t with s: 0.9512
 plot saved to 02-03-07-e3.png
 ```
+
+---
+
+## Hypothesis testing
+
+Theory: [Hypothesis testing](../02-01-theory/02-01-08-hypothesis-testing.md)
+
+### 8-e1. Is this coin fair?
+
+**Read first:** [02-01-08-e1.md](../02-01-theory/02-01-08-hypothesis-testing-examples/02-01-08-e1.md) (the data and the computation by hand). **Data:** [02-03-08-e1-coin-flips.csv](data/02-03-08-e1-coin-flips.csv). The script:
+
+1. Reads the 100 flips and counts the heads (61),
+2. Computes the two-sided p-value three ways: Gaussian approximation, exact `stats.binomtest`, and 100,000 simulated fair coins,
+3. Compares the p-value with α = 0.01, 0.05 and 0.10, and does the one-sided test,
+4. Plots the null distribution with the observed count and the rejection region.
+
+**Run it**
+
+```bash
+python 02-03-08-e1.py
+```
+
+Expected output:
+
+```text
+   flip_no  heads
+0        1      0
+1        2      1
+2        3      1
+3        4      1
+4        5      1 
+
+n = 100 flips, k = 61 heads, share 0.61
+H0: p = 0.5 (fair coin)    H1: p != 0.5 (two-sided)    alpha = 0.05
+
+under H0: E[X] = 50, sd = 5;  z = (61 - 50) / 5 = 2.20
+p-value, Gaussian approximation: 2 * P(Z > 2.20) = 0.0278
+p-value, exact binomial (stats.binomtest): 0.0352
+  = P(X >= 61) + P(X <= 39) = 0.0176 + 0.0176
+alpha = 0.10: p = 0.0352 -> reject H0
+alpha = 0.05: p = 0.0352 -> reject H0
+alpha = 0.01: p = 0.0352 -> do not reject H0
+one-sided p-value (H1: p > 0.5): 0.0176
+simulation: share of fair-coin experiments at least as extreme as 61: 0.0357
+rejection region at alpha = 0.05: X <= 39 or X >= 61
+plot saved to 02-03-08-e1.png
+```
+
+### 8-e2. Type I errors: false alarms in A/A tests
+
+**Read first:** [02-01-08-e2.md](../02-01-theory/02-01-08-hypothesis-testing-examples/02-01-08-e2.md) (the data and the computation by hand). **Data:** generated in the script (10,000 experiments × 2 groups × 1,000 visitors, seed 42). The script:
+
+1. Generates 10,000 A/A experiments in which both groups have the same 10% conversion rate,
+2. Runs a two-proportion z-test on each and counts how often p < 0.05 (the type I error rate),
+3. Shows that p-values are uniform under H0, and what testing 20 metrics at once does (with and without Bonferroni),
+4. Plots the histogram of p-values.
+
+**Run it**
+
+```bash
+python 02-03-08-e2.py
+```
+
+Expected output:
+
+```text
+   experiment  conversions_a  conversions_b
+0           1            106            109
+1           2             87            100
+2           3             96             93
+3           4             96             96
+4           5            110            107 
+
+experiment 1: A 106/1000 = 0.106, B 109/1000 = 0.109, pooled 0.1075, SE 0.0139, z = 0.22, p = 0.829
+alpha = 0.10: false alarms in 0.1040 of the A/A tests (expected 0.1)
+alpha = 0.05: false alarms in 0.0532 of the A/A tests (expected 0.05)
+alpha = 0.01: false alarms in 0.0113 of the A/A tests (expected 0.01)
+smallest p-value seen: 0.00004  (rare events do happen if you run enough tests)
+share of p-values per tenth: [0.104 0.1   0.096 0.094 0.103 0.1   0.089 0.105 0.12  0.089]
+
+20 metrics, alpha = 0.05: P(at least one false alarm) = 1 - 0.95^20 = 0.642
+simulated: 0.638
+Bonferroni (alpha / 20 = 0.0025 per metric): 0.049
+plot saved to 02-03-08-e2.png
+```
+
+### 8-e3. Type II errors and power: a filling machine
+
+**Read first:** [02-01-08-e3.md](../02-01-theory/02-01-08-hypothesis-testing-examples/02-01-08-e3.md) (the data and the computation by hand). **Data:** [02-03-08-e3-bags.csv](data/02-03-08-e3-bags.csv). The script:
+
+1. Reads the 25 bag weights and runs the z-test of H0: μ = 500 (not rejected),
+2. Computes β and power by hand if the true mean is 495 g, and checks them by simulation,
+3. Shows how power grows with the sample size and the size of the shift,
+4. Plots the two sampling distributions with α and β shaded, and the power curve.
+
+**Run it**
+
+```bash
+python 02-03-08-e3.py
+```
+
+Expected output:
+
+```text
+   bag_id  weight_g
+0       1     497.3
+1       2     498.8
+2       3     497.5
+3       4     492.8
+4       5     502.6 
+
+n = 25, mean = 497.0 g, SE = 10 / sqrt(25) = 2.0, z = -1.50, p = 0.1336
+p > 0.05 -> do not reject H0. That is NOT proof that mu = 500.
+
+reject H0 when the mean is below 496.08 or above 503.92
+if mu = 495: power = P(mean < 496.08) + P(mean > 503.92) = 0.7054
+type II error beta = 1 - power = 0.2946
+simulated: rejected in 0.7063 of samples, missed (type II) in 0.2937
+bags needed for 90% power: ((1.960 + 1.282) * 10 / 5)^2 = 42.0 -> 43
+
+true mean    power n=25   power n=50   power n=100
+  490        0.9988       1.0000       1.0000
+  495        0.7054       0.9424       0.9988
+  497        0.3230       0.5641       0.8508
+  499        0.0791       0.1090       0.1701
+  500        0.0500       0.0500       0.0500
+plot saved to 02-03-08-e3.png
+```
+
+---
+
+## T-tests
+
+Theory: [T-tests](../02-01-theory/02-01-09-t-tests.md)
+
+### 9-e1. One-sample t-test: are the cereal boxes underfilled?
+
+**Read first:** [02-01-09-e1.md](../02-01-theory/02-01-09-t-tests-examples/02-01-09-e1.md) (the data and the computation by hand). **Data:** [02-03-09-e1-cereal-boxes.csv](data/02-03-09-e1-cereal-boxes.csv). The script:
+
+1. Reads the 12 box weights, computes mean, sd and SE,
+2. Computes t, the critical value and the two-sided and one-sided p-values by hand, then with `stats.ttest_1samp`,
+3. Builds the 95% t interval and checks normality with Shapiro–Wilk,
+4. Plots the data and the t distribution with the observed t.
+
+**Run it**
+
+```bash
+python 02-03-09-e1.py
+```
+
+Expected output:
+
+```text
+    box_id  weight_g
+0        1     498.2
+1        2     501.1
+2        3     495.6
+3        4     497.9
+4        5     499.3
+5        6     494.8
+6        7     500.2
+7        8     496.5
+8        9     498.7
+9       10     495.9
+10      11     497.4
+11      12     499.0 
+
+n = 12, mean = 497.883, s = 1.9197, SE = s / sqrt(n) = 0.5542
+t = (497.883 - 500) / 0.5542 = -3.820, df = 11
+two-sided p = 2 * P(T > |t|) = 0.00285
+critical t (alpha = 0.05, two-sided, df = 11) = 2.201
+
+stats.ttest_1samp: t = -3.820, p = 0.00285
+one-sided (H1: mu < 500): p = 0.00142
+95% CI for the mean: [496.66, 499.10]  (500 is outside -> same conclusion as the test)
+effect size (Cohen's d) = (mean - 500) / s = -1.10
+Shapiro-Wilk normality test: p = 0.983
+plot saved to 02-03-09-e1.png
+```
+
+### 9-e2. Two-sample t-test: teaching method A vs B
+
+**Read first:** [02-01-09-e2.md](../02-01-theory/02-01-09-t-tests-examples/02-01-09-e2.md) (the data and the computation by hand). **Data:** [02-03-09-e2-exam-scores.csv](data/02-03-09-e2-exam-scores.csv). The script:
+
+1. Reads the 20 scores and summarises each method,
+2. Runs Student's (pooled) and Welch's t-tests by hand and with `stats.ttest_ind`, and checks equal variances with Levene,
+3. Gives the 95% CI for the difference and the effect size,
+4. Plots the two groups with seaborn (boxplot + stripplot).
+
+**Run it**
+
+```bash
+python 02-03-09-e2.py
+```
+
+Expected output:
+
+```text
+        count  mean     var    std
+method                            
+A          10  74.4  14.489  3.806
+B          10  80.4  10.267  3.204 
+
+pooled variance = 12.3778, SE of the difference = 1.5734
+t = (80.4 - 74.4) / 1.5734 = 3.813, df = 18, p = 0.00127
+
+stats.ttest_ind, equal_var=True : t = 3.813, p = 0.00127
+stats.ttest_ind, equal_var=False: t = 3.813, p = 0.00133, df = 17.49 (Welch)
+95% CI for mean(B) - mean(A): [2.69, 9.31]
+effect size (Cohen's d) = difference / pooled sd = 1.71
+Levene test for equal variances: p = 0.645
+plot saved to 02-03-09-e2.png
+```
+
+### 9-e3. Paired t-test: blood pressure before and after
+
+**Read first:** [02-01-09-e3.md](../02-01-theory/02-01-09-t-tests-examples/02-01-09-e3.md) (the data and the computation by hand). **Data:** [02-03-09-e3-blood-pressure.csv](data/02-03-09-e3-blood-pressure.csv). The script:
+
+1. Reads the 8 before/after pairs and computes the differences,
+2. Runs the paired t-test by hand, with `stats.ttest_rel` and as a one-sample test on the differences,
+3. Runs the wrong (independent) test on the same data to show how it hides the effect,
+4. Plots each patient's before and after values.
+
+**Run it**
+
+```bash
+python 02-03-09-e3.py
+```
+
+Expected output:
+
+```text
+   patient_id  before  after  diff
+0           1     142    136     6
+1           2     138    135     3
+2           3     150    144     6
+3           4     145    141     4
+4           5     160    151     9
+5           6     135    133     2
+6           7     148    142     6
+7           8     152    147     5 
+
+mean difference = 5.125, sd = 2.1671, SE = 0.7662, t = 6.689, df = 7
+two-sided p = 0.000280
+
+stats.ttest_rel: t = 6.689, p = 0.000280
+95% CI for the mean drop: [3.31, 6.94] mmHg
+same as stats.ttest_1samp(diff, 0): p = 0.000280
+
+wrong (independent groups): t = 1.425, p = 0.1761 -> not significant!
+why: sd between patients = 8.05, sd of the differences = 2.17
+plot saved to 02-03-09-e3.png
+```
+
+---
+
+## Chi-square test
+
+Theory: [Chi-square test](../02-01-theory/02-01-10-chi-square-test.md)
+
+### 10-e1. Goodness of fit: is the die fair?
+
+**Read first:** [02-01-10-e1.md](../02-01-theory/02-01-10-chi-square-test-examples/02-01-10-e1.md) (the data and the computation by hand). **Data:** [02-03-10-e1-die-rolls.csv](data/02-03-10-e1-die-rolls.csv). The script:
+
+1. Reads the 120 rolls and counts each face,
+2. Computes χ² by hand and with `stats.chisquare` (df = 5),
+3. Simulates how often the test catches a loaded die,
+4. Plots observed against expected counts.
+
+**Run it**
+
+```bash
+python 02-03-10-e1.py
+```
+
+Expected output:
+
+```text
+   roll_no  face
+0        1     6
+1        2     2
+2        3     6
+3        4     5
+4        5     5 
+
+face  observed  expected  (O-E)^2/E
+  1       14       20.0     1.800
+  2       22       20.0     0.200
+  3       18       20.0     0.200
+  4       25       20.0     1.250
+  5       16       20.0     0.800
+  6       25       20.0     1.250
+chi2 = 5.500, df = 5, p = P(chi2_5 > 5.50) = 0.3579
+critical value at alpha = 0.05: 11.070
+
+stats.chisquare: chi2 = 5.500, p = 0.3579 -> no evidence the die is unfair
+loaded die (P(six) = 1/3): chi-square test rejects in 0.952 of 5,000 simulated runs of 120 rolls
+plot saved to 02-03-10-e1.png
+```
+
+### 10-e2. Test of independence: does the ad version change the click rate?
+
+**Read first:** [02-01-10-e2.md](../02-01-theory/02-01-10-chi-square-test-examples/02-01-10-e2.md) (the data and the computation by hand). **Data:** [02-03-10-e2-ad-clicks.csv](data/02-03-10-e2-ad-clicks.csv). The script:
+
+1. Reads the 600 visitors and builds the ad × clicked table with `pd.crosstab`,
+2. Computes the expected counts, χ², df = 2 and p by hand and with `stats.chi2_contingency`,
+3. Computes Cramér's V and the standardised residuals per cell,
+4. Plots the observed table and the residuals as seaborn heatmaps.
+
+**Run it**
+
+```bash
+python 02-03-10-e2.py
+```
+
+Expected output:
+
+```text
+   visitor_id ad  clicked
+0           1  C        0
+1           2  A        0
+2           3  C        0
+3           4  B        0
+4           5  B        0 
+
+clicked  click  no click
+ad                      
+A           30       170
+B           46       154
+C           24       176 
+
+expected counts:
+ clicked  click  no click
+ad                      
+A        33.33    166.67
+B        33.33    166.67
+C        33.33    166.67
+chi2 = 9.312, df = 2, p = 0.0095
+
+stats.chi2_contingency: chi2 = 9.312, p = 0.0095, dof = 2
+click rates: {'A': 0.15, 'B': 0.23, 'C': 0.12}
+Cramer's V (strength, 0 to 1) = 0.125  -> a real but small association
+B vs C: p = 0.0057  (Yates-corrected), p = 0.0038 (uncorrected)
+plot saved to 02-03-10-e2.png
+```
+
+### 10-e3. Goodness of fit to a distribution: do hotline calls follow a Poisson?
+
+**Read first:** [02-01-10-e3.md](../02-01-theory/02-01-10-chi-square-test-examples/02-01-10-e3.md) (the data and the computation by hand). **Data:** [02-03-10-e3-hotline-calls.csv](data/02-03-10-e3-hotline-calls.csv). The script:
+
+1. Reads 200 hourly call counts and estimates λ,
+2. Computes the expected number of hours for each count under Poisson(λ) and merges the tail so every expected count is at least 5,
+3. Tests the fit with `stats.chisquare(..., ddof=1)`,
+4. Plots observed against expected hours.
+
+**Run it**
+
+```bash
+python 02-03-10-e3.py
+```
+
+Expected output:
+
+```text
+   hour  calls
+0     1      1
+1     2      5
+2     3      3
+3     4      3
+4     5      3 
+
+200 hours, mean = 2.980 calls per hour (lambda estimate), variance = 2.743
+
+calls  observed  expected  (O-E)^2/E
+    0      11      10.16    0.070
+    1      24      30.27    1.300
+    2      47      45.11    0.080
+    3      53      44.81    1.499
+    4      28      33.38    0.867
+    5      23      19.89    0.485
+    6       7       9.88    0.840
+   7+       7       6.50    0.038
+chi2 = 5.178, df = 8 - 1 - 1 = 6, p = 0.5212
+stats.chisquare(obs, exp, ddof=1): chi2 = 5.178, p = 0.5212 -> Poisson fits
+against Poisson(4) (lambda fixed in advance, ddof=0): p = 8.8e-11 -> rejected
+plot saved to 02-03-10-e3.png
+```
+
+---
+
+## ANOVA
+
+Theory: [ANOVA](../02-01-theory/02-01-11-anova.md)
+
+### 11-e1. One-way ANOVA by hand: three fertilisers
+
+**Read first:** [02-01-11-e1.md](../02-01-theory/02-01-11-anova-examples/02-01-11-e1.md) (the data and the computation by hand). **Data:** [02-03-11-e1-plant-growth.csv](data/02-03-11-e1-plant-growth.csv). The script:
+
+1. Reads the 15 plants and computes group means and the grand mean,
+2. Builds the ANOVA table by hand (SSB, SSW, df, MS, F) and checks it with `stats.f_oneway`,
+3. Computes the critical F and η²,
+4. Plots the groups (seaborn stripplot) and the F distribution.
+
+**Run it**
+
+```bash
+python 02-03-11-e1.py
+```
+
+Expected output:
+
+```text
+fertiliser
+A    [20, 22, 19, 24, 20]
+B    [25, 27, 24, 28, 26]
+C    [22, 23, 21, 25, 24]
+Name: growth_cm, dtype: object 
+
+            count  mean  var
+fertiliser                  
+A               5  21.0  4.0
+B               5  26.0  2.5
+C               5  23.0  2.5 
+
+grand mean = 23.3333
+SSB = 63.3333, SSW = 36.0000, SST = 99.3333 (= SSB + SSW: 99.3333)
+
+ANOVA table
+source    SS        df   MS        F       p
+between    63.333    2    31.667   10.556  0.00227
+within     36.000   12     3.000
+total      99.333   14
+critical F(2, 12) at alpha = 0.05: 3.885
+eta squared (share of variation explained by fertiliser) = SSB / SST = 0.638
+
+stats.f_oneway: F = 10.556, p = 0.00227
+plot saved to 02-03-11-e1.png
+```
+
+### 11-e2. Why not three t-tests? The multiple-comparisons problem
+
+**Read first:** [02-01-11-e2.md](../02-01-theory/02-01-11-anova-examples/02-01-11-e2.md) (the data and the computation by hand). **Data:** generated in the script (10,000 experiments × 3 groups × 10 values, seed 42). The script:
+
+1. Generates 10,000 experiments with three groups from the same distribution,
+2. Counts false alarms for three pairwise t-tests, Bonferroni, and one ANOVA,
+3. Repeats for 2 to 6 groups,
+4. Plots the false-alarm rates.
+
+**Run it**
+
+```bash
+python 02-03-11-e2.py
+```
+
+Expected output:
+
+```text
+first experiment, group means: [46.64 52.7  51.16]
+
+any of the 3 t-tests p < 0.05      : 0.1233
+  formula if the tests were independent: 1 - 0.95^3 = 0.1426 (they share groups, so a bit less)
+Bonferroni: any t-test p < 0.05 / 3 : 0.0456
+one ANOVA F-test p < 0.05           : 0.0509
+
+groups  pairs  P(false alarm) with pairwise t-tests   with ANOVA
+  2       1     0.052                                 0.052
+  3       3     0.130                                 0.058
+  4       6     0.191                                 0.048
+  5      10     0.288                                 0.048
+  6      15     0.352                                 0.051
+plot saved to 02-03-11-e2.png
+```
+
+### 11-e3. Four couriers, then which pairs differ? (Tukey's HSD)
+
+**Read first:** [02-01-11-e3.md](../02-01-theory/02-01-11-anova-examples/02-01-11-e3.md) (the data and the computation by hand). **Data:** [02-03-11-e3-couriers.csv](data/02-03-11-e3-couriers.csv). The script:
+
+1. Reads 120 parcels and summarises each courier,
+2. Runs the ANOVA by hand and with `stats.f_oneway`, and checks equal variances with Levene,
+3. Runs Tukey's HSD (`stats.tukey_hsd`) for all six pairs,
+4. Plots box plots and the Tukey intervals.
+
+**Run it**
+
+```bash
+python 02-03-11-e3.py
+```
+
+Expected output:
+
+```text
+   parcel_id courier  hours
+0          1   North   30.6
+1          2   North   20.8
+2          3   North   19.6
+3          4   North   22.7
+4          5   North   31.3 
+
+         count    mean    std
+courier                      
+North       30  24.757  3.187
+East        30  24.363  4.714
+South       30  28.380  4.672
+West        30  24.593  4.233 
+
+SSB = 328.76 (df 3), SSW = 2091.69 (df 116), F = 6.077
+stats.f_oneway: F = 6.077, p = 7.05e-04
+equal variances? Levene p = 0.394
+
+Tukey HSD (difference = row - column)
+pair             diff     95% CI              p
+North - East     0.39   [ -2.46,   3.25]   0.9841  
+North - South   -3.62   [ -6.48,  -0.77]   0.0068 *
+North - West     0.16   [ -2.69,   3.02]   0.9988  
+ East - South   -4.02   [ -6.87,  -1.16]   0.0021 *
+ East - West    -0.23   [ -3.09,   2.63]   0.9967  
+South - West     3.79   [  0.93,   6.64]   0.0042 *
+plot saved to 02-03-11-e3.png
+```
+
+---
+
+## Correlation
+
+Theory: [Correlation](../02-01-theory/02-01-12-correlation.md)
+
+### 12-e1. Pearson r by hand: study hours and exam score
+
+**Read first:** [02-01-12-e1.md](../02-01-theory/02-01-12-correlation-examples/02-01-12-e1.md) (the data and the computation by hand). **Data:** [02-03-12-e1-study-hours.csv](data/02-03-12-e1-study-hours.csv). The script:
+
+1. Reads 8 students and builds the deviation table,
+2. Computes Sxy, Sxx, Syy, r, the covariance and r²,
+3. Tests ρ = 0 by hand and with `stats.pearsonr`, and builds Fisher's z interval,
+4. Plots the points coloured by quadrant.
+
+**Run it**
+
+```bash
+python 02-03-12-e1.py
+```
+
+Expected output:
+
+```text
+ student_id  hours  score   dx      dy    dxdy   dx2        dy2
+          1      2     55 -2.5 -11.375 28.4375  6.25 129.390625
+          2      3     60 -1.5  -6.375  9.5625  2.25  40.640625
+          3      5     68  0.5   1.625  0.8125  0.25   2.640625
+          4      1     50 -3.5 -16.375 57.3125 12.25 268.140625
+          5      4     65 -0.5  -1.375  0.6875  0.25   1.890625
+          6      6     70  1.5   3.625  5.4375  2.25  13.140625
+          7      8     85  3.5  18.625 65.1875 12.25 346.890625
+          8      7     78  2.5  11.625 29.0625  6.25 135.140625 
+
+means: x = 4.500, y = 66.375
+Sxy = 196.500, Sxx = 42.000, Syy = 937.875
+r = 196.500 / sqrt(42.000 * 937.875) = 0.9901
+covariance = Sxy / (n - 1) = 28.0714;  r = cov / (sx * sy) = 0.9901
+r^2 = 0.9802: 98% of the variation in score goes with the variation in hours
+
+test of H0 rho = 0: t = 17.251, df = 6, p = 0.000002
+stats.pearsonr: r = 0.9901, p = 0.000002
+95% CI for rho: [0.944, 0.998]
+np.corrcoef:
+[[1.     0.9901]
+ [0.9901 1.    ]]
+plot saved to 02-03-12-e1.png
+```
+
+### 12-e2. Spearman rho: when the relation is curved or has outliers
+
+**Read first:** [02-01-12-e2.md](../02-01-theory/02-01-12-correlation-examples/02-01-12-e2.md) (the data and the computation by hand). **Data:** [02-03-12-e2-app-downloads.csv](data/02-03-12-e2-app-downloads.csv). The script:
+
+1. Reads 8 days of downloads and ranks both columns,
+2. Computes Spearman's ρ by hand and with `stats.spearmanr`, and compares with Pearson (all days, without day 8, on the log),
+3. Shows the effect of one typing error on both coefficients,
+4. Plots the raw data and the ranks.
+
+**Run it**
+
+```bash
+python 02-03-12-e2.py
+```
+
+Expected output:
+
+```text
+ day  downloads  rank_day  rank_downloads   d
+   1         10       1.0             1.0 0.0
+   2         14       2.0             2.0 0.0
+   3         20       3.0             3.0 0.0
+   4         30       4.0             4.0 0.0
+   5         45       5.0             5.0 0.0
+   6         70       6.0             6.0 0.0
+   7        110       7.0             7.0 0.0
+   8        400       8.0             8.0 0.0 
+
+Spearman by hand: rho = 1 - 6 * 0 / (8 * 63) = 1.0000
+stats.spearmanr: rho = 1.0000
+stats.pearsonr : r   = 0.7531, p = 0.0310
+
+days 1-7 only: Pearson r = 0.9321, Spearman rho = 1.0000
+Pearson on log(downloads), all 8 days: r = 0.9735
+
+10 points on a line: Pearson 0.996, Spearman 1.000
+last point typed as -40: Pearson -0.363, Spearman 0.455
+plot saved to 02-03-12-e2.png
+```
+
+### 12-e3. A correlation matrix and a seaborn heatmap: house prices
+
+**Read first:** [02-01-12-e3.md](../02-01-theory/02-01-12-correlation-examples/02-01-12-e3.md) (the data and the computation by hand). **Data:** [02-03-12-e3-houses.csv](data/02-03-12-e3-houses.csv). The script:
+
+1. Reads 500 houses and computes the correlation matrix with `df.corr()`,
+2. Sorts the correlations with price, compares Pearson with Spearman, and tests every pair,
+3. Shows a U-shaped relation whose correlation is about 0,
+4. Draws the matrix as a seaborn heatmap.
+
+**Run it**
+
+```bash
+python 02-03-12-e3.py
+```
+
+Expected output:
+
+```text
+   house_id  size_m2  rooms  age_years  distance_km  price_k
+0         1     75.2      2       23.1          2.6    246.8
+1         2     87.8      3        6.0         16.8    158.6
+2         3    106.2      3        6.8          0.8    313.6
+3         4    138.4      4       17.0         13.3    319.7
+4         5     86.9      3       34.0          9.5    220.0 
+
+Pearson correlation matrix:
+              size_m2  rooms  age_years  distance_km  price_k
+size_m2        1.000  0.797      0.035       -0.057    0.859
+rooms          0.797  1.000      0.033       -0.059    0.705
+age_years      0.035  0.033      1.000       -0.026   -0.144
+distance_km   -0.057 -0.059     -0.026        1.000   -0.418
+price_k        0.859  0.705     -0.144       -0.418    1.000 
+
+correlation of each column with price (sorted):
+size_m2        0.859
+rooms          0.705
+distance_km   -0.418
+age_years     -0.144 
+
+largest |Pearson - Spearman| difference: 0.116
+
+pair                     r        p
+    size_m2 - rooms         0.797   5.1e-111
+    size_m2 - age_years     0.035   4.3e-01
+    size_m2 - distance_km  -0.057   2.0e-01
+    size_m2 - price_k       0.859   8.8e-147
+      rooms - age_years     0.033   4.6e-01
+      rooms - distance_km  -0.059   1.9e-01
+      rooms - price_k       0.705   2.6e-76
+  age_years - distance_km  -0.026   5.6e-01
+  age_years - price_k      -0.144   1.2e-03
+distance_km - price_k      -0.418   1.6e-22
+
+U-shape y = x^2: Pearson r = -0.057, Spearman = -0.045 -> both near 0 although y depends completely on x
+plot saved to 02-03-12-e3.png
+```
+
+---
+
+## Linear regression
+
+Theory: [Linear regression](../02-01-theory/02-01-13-linear-regression.md)
+
+### 13-e1. Least squares by hand: advertising spend and sales
+
+**Read first:** [02-01-13-e1.md](../02-01-theory/02-01-13-linear-regression-examples/02-01-13-e1.md) (the data and the computation by hand). **Data:** [02-03-13-e1-ads-sales.csv](data/02-03-13-e1-ads-sales.csv). The script:
+
+1. Reads 6 months and builds the deviation table,
+2. Computes slope and intercept by hand, the residuals, SSE, SST and R²,
+3. Checks with `np.polyfit` and `stats.linregress`, and shows other slopes give a larger SSE,
+4. Plots the line and the residuals.
+
+**Run it**
+
+```bash
+python 02-03-13-e1.py
+```
+
+Expected output:
+
+```text
+ month  ad_spend  sales   dx      dy    dxdy  dx2
+     1         1      3 -2.5 -4.6667 11.6667 6.25
+     2         2      5 -1.5 -2.6667  4.0000 2.25
+     3         3      6 -0.5 -1.6667  0.8333 0.25
+     4         4      9  0.5  1.3333  0.6667 0.25
+     5         5     10  1.5  2.3333  3.5000 2.25
+     6         6     13  2.5  5.3333 13.3333 6.25 
+
+xbar = 3.500, ybar = 7.6667, Sxy = 34.000, Sxx = 17.500
+slope     b1 = Sxy / Sxx = 34.000 / 17.500 = 1.9429
+intercept b0 = ybar - b1 xbar = 7.6667 - 1.9429 * 3.5 = 0.8667
+fitted line: sales = 0.867 + 1.943 * ad_spend
+
+ month  ad_spend  sales  fitted  residual   res2
+     1         1      3  2.8095    0.1905 0.0363
+     2         2      5  4.7524    0.2476 0.0613
+     3         3      6  6.6952   -0.6952 0.4834
+     4         4      9  8.6381    0.3619 0.1310
+     5         5     10 10.5810   -0.5810 0.3375
+     6         6     13 12.5238    0.4762 0.2268
+
+SSE = 1.2762, SST = 67.3333, R^2 = 1 - SSE / SST = 0.9810
+check: r = 0.9905, r^2 = 0.9810
+residuals sum to -2.7e-15 (always 0 with an intercept)
+prediction for 7 k$: 14.467 k units
+
+np.polyfit(x, y, 1)       -> slope, intercept = [1.9429 0.8667]
+stats.linregress(x, y)    -> slope 1.9429, intercept 0.8667, r 0.9905
+slope 1.643: SSE = 2.8512
+slope 1.943: SSE = 1.2762
+slope 2.243: SSE = 2.8512
+plot saved to 02-03-13-e1.png
+```
+
+### 13-e2. Fitting with linregress: how sure is the slope? (flat prices)
+
+**Read first:** [02-01-13-e2.md](../02-01-theory/02-01-13-linear-regression-examples/02-01-13-e2.md) (the data and the computation by hand). **Data:** [02-03-13-e2-flats.csv](data/02-03-13-e2-flats.csv). The script:
+
+1. Reads 200 flats and describes them,
+2. Fits with `stats.linregress`: slope, SE, t-test and 95% CI, R² and residual sd,
+3. Predicts at 100 m² with a confidence interval and a prediction interval, and checks the residuals,
+4. Plots the line with the prediction band, and the residuals.
+
+**Run it**
+
+```bash
+python 02-03-13-e2.py
+```
+
+Expected output:
+
+```text
+   flat_id  size_m2  price_k
+0        1     91.1    252.7
+1        2    111.6    318.1
+2        3     58.1    156.7
+3        4     98.2    282.6
+4        5    118.7    328.3 
+
+       size_m2  price_k
+count   200.00   200.00
+mean     88.96   263.49
+std      33.75    89.13
+min      31.00    86.20
+25%      59.03   194.20
+50%      87.60   259.45
+75%     117.50   335.45
+max     148.80   450.10 
+
+slope b1     = 2.5308 k per m^2   (SE 0.0537)
+intercept b0 = 38.356 k        (SE 5.106)
+r = 0.9582, R^2 = 0.9182
+test H0 slope = 0: t = b1 / SE = 47.14, p = 1.4e-109
+95% CI for the slope: 2.5308 +/- 1.972 * 0.0537 = [2.425, 2.637]
+residual sd s = sqrt(SSE / (n - 2)) = 25.558 k
+
+prediction at 100 m^2: 291.44 k
+  95% CI for the mean price of all 100 m^2 flats: [287.69, 295.19]
+  95% prediction interval for one flat         : [240.90, 341.98]
+
+residual checks: mean -9.7e-15, skewness 0.219, Shapiro-Wilk p = 0.050
+plot saved to 02-03-13-e2.png
+```
+
+### 13-e3. Multiple regression: several features at once (house prices)
+
+**Read first:** [02-01-13-e3.md](../02-01-theory/02-01-13-linear-regression-examples/02-01-13-e3.md) (the data and the computation by hand). **Data:** [02-03-12-e3-houses.csv](data/02-03-12-e3-houses.csv). The script:
+
+1. Reads the 500 houses and builds the design matrix with a column of 1s,
+2. Solves with `np.linalg.lstsq`, computes SEs, t and p from s²(XᵀX)⁻¹, R² and adjusted R²,
+3. Compares with size-only regression, predicts one house, and computes standardised coefficients,
+4. Plots predicted against actual price and the standardised coefficients.
+
+**Run it**
+
+```bash
+python 02-03-13-e3.py
+```
+
+Expected output:
+
+```text
+   house_id  size_m2  rooms  age_years  distance_km  price_k
+0         1     75.2      2       23.1          2.6    246.8
+1         2     87.8      3        6.0         16.8    158.6
+2         3    106.2      3        6.8          0.8    313.6
+3         4    138.4      4       17.0         13.3    319.7
+4         5     86.9      3       34.0          9.5    220.0 
+
+coefficient        estimate      SE        t        p
+intercept          46.003     5.530     8.32   8.7e-16
+size_m2             2.578     0.072    35.88   8.5e-140
+rooms               3.487     1.744     2.00   4.6e-02
+age_years          -0.998     0.074   -13.52   1.1e-35
+distance_km        -4.341     0.158   -27.39   3.1e-101
+
+R^2 = 0.9083, adjusted R^2 = 0.9076, residual sd = 28.59 k
+the data were generated with 50 + 2.4 size + 8 rooms - 1.1 age - 4 distance + noise (sd 30)
+
+size only: price = -24.43 + 2.739 size, R^2 = 0.7376
+in the multiple model the size coefficient is smaller: part of 'size' was really 'rooms' (r = 0.80 between them)
+
+predicted price for 120 m^2, 4 rooms, 10 years, 5 km: 337.6 k
+standardised coefficients (effect of +1 sd, in sd of price): size_m2 0.809, rooms 0.045, age_years -0.184, distance_km -0.374
+plot saved to 02-03-13-e3.png
+```
+
+---
+
+## Exploratory data analysis
+
+Theory: [Exploratory data analysis](../02-01-theory/02-01-14-eda.md)
+
+### 14-e1. Perform exploratory data analysis: a student data set
+
+**Read first:** [02-01-14-e1.md](../02-01-theory/02-01-14-eda-examples/02-01-14-e1.md) (the data and the computation by hand). **Data:** [02-03-14-students.csv](data/02-03-14-students.csv). The script:
+
+1. Reads 300 students: size, types, `describe()`, category counts, missing values,
+2. Finds outliers with the IQR rule and spots the impossible 99,
+3. Cleans the data (99 to missing, fill with medians) and describes shapes, groups and correlations,
+4. Plots a histogram, box plots and a correlation heatmap with seaborn.
+
+**Run it**
+
+```bash
+python 02-03-14-e1.py
+```
+
+Expected output:
+
+```text
+shape: 300 rows x 8 columns
+student_id          int64
+school                str
+method                str
+study_hours       float64
+sleep_hours       float64
+attendance_pct    float64
+score               int64
+passed              int64 
+
+   student_id school method  study_hours  sleep_hours  attendance_pct  score  passed
+0           1      Y      A          5.2          7.6            88.0     65       1
+1           2      Y      A         12.2          8.5            89.0    100       1
+2           3      X      B          6.2          8.3            74.0     78       1
+3           4      Y      A          3.4          6.5            87.0     59       0
+4           5      Y      B          5.6          7.1            79.0     71       1 
+
+       study_hours  sleep_hours  attendance_pct   score
+count       300.00       294.00          296.00  300.00
+mean          6.32         6.98           84.75   71.51
+std           5.91         1.00            9.14   11.99
+min           0.80         4.00           60.00   43.00
+25%           4.20         6.30           79.00   62.00
+50%           5.80         6.95           85.00   71.00
+75%           7.82         7.70           91.00   79.25
+max          99.00        10.00          100.00  100.00 
+
+school
+X     94
+Y    112
+Z     94 
+
+method
+A    169
+B    131 
+
+pass rate: 0.700
+
+missing values per column:
+sleep_hours       6
+attendance_pct    4 
+
+study_hours     Q1   4.20  Q3   7.83  IQR  3.62  fences [ -1.24,  13.26]  outliers: 1 -> values [99.0]
+sleep_hours     Q1   6.30  Q3   7.70  IQR  1.40  fences [  4.20,   9.80]  outliers: 3 -> values [4.0, 10.0, 10.0]
+attendance_pct  Q1  79.00  Q3  91.00  IQR 12.00  fences [ 61.00, 109.00]  outliers: 1 -> values [60.0]
+score           Q1  62.00  Q3  79.25  IQR 17.25  fences [ 36.12, 105.12]  outliers: 0
+study_hours = 99 is impossible (more than 14 hours a day): a typing error, not a real outlier
+
+fill 1 missing study_hours with the median 5.8
+fill 6 missing sleep_hours with the median 6.95
+fill 4 missing attendance_pct with the median 85.0
+missing after cleaning: 0
+
+study_hours     mean   6.01  median   5.80  sd  2.47  skew  0.190  excess kurtosis -0.660
+sleep_hours     mean   6.97  median   6.95  sd  0.99  skew -0.060  excess kurtosis  0.059
+attendance_pct  mean  84.75  median  85.00  sd  9.08  skew -0.162  excess kurtosis -0.452
+score           mean  71.51  median  71.00  sd 11.99  skew  0.094  excess kurtosis -0.577
+
+score by method:
+         count   mean    std
+method                     
+A         169  70.82  12.79
+B         131  72.40  10.87
+
+score by school:
+         count   mean    std
+school                     
+X          94  71.55  11.67
+Y         112  74.38  11.71
+Z          94  68.05  11.86
+
+pass rate by method:
+ method
+A    0.651
+B    0.763
+
+correlation matrix:
+                 study_hours  sleep_hours  attendance_pct  score
+study_hours           1.000        0.036          -0.061  0.810
+sleep_hours           0.036        1.000           0.015  0.158
+attendance_pct       -0.061        0.015           1.000  0.057
+score                 0.810        0.158           0.057  1.000
+plot saved to 02-03-14-e1.png
+```
+
+### 14-e2. Conduct hypothesis tests on what the EDA suggested
+
+**Read first:** [02-01-14-e2.md](../02-01-theory/02-01-14-eda-examples/02-01-14-e2.md) (the data and the computation by hand). **Data:** [02-03-14-students.csv](data/02-03-14-students.csv). The script:
+
+1. Reads and cleans the data as in e1,
+2. Runs a Welch t-test, ANOVA + Tukey, a chi-square test and two correlation tests,
+3. Prints a summary table and applies Bonferroni,
+4. Plots a boxplot, a pointplot of school means and a regplot with seaborn.
+
+**Run it**
+
+```bash
+python 02-03-14-e2.py
+```
+
+Expected output:
+
+```text
+300 students after cleaning
+
+1. score: method A mean 70.82 (n 169), B mean 72.40 (n 131)
+   Welch t = 1.152, df = 295.4, p = 0.2504, 95% CI for B - A [-1.12, 4.27]
+
+2. score by school: means X 71.55, Y 74.38, Z 68.05
+   ANOVA F = 7.404, p = 0.0007
+   Tukey X - Y: diff  -2.82, p = 0.2003
+   Tukey X - Z: diff   3.50, p = 0.1039
+   Tukey Y - Z: diff   6.32, p = 0.0004
+
+3. passed by method:
+passed   0    1
+method         
+A       59  110
+B       31  100
+   pass rates {'A': 0.651, 'B': 0.763}
+   chi-square = 3.926, dof = 1, p = 0.0475
+
+4. study_hours vs score: Pearson r = 0.810 (p = 4.8e-71), Spearman rho = 0.800
+
+5. sleep_hours vs score: Pearson r = 0.158 (p = 6.1e-03), Spearman rho = 0.128
+
+summary (alpha = 0.05)
+question                   test                        p-value  decision
+score: method B vs A       Welch t-test               2.50e-01  do not reject H0
+score: school X / Y / Z    one-way ANOVA              7.28e-04  reject H0
+passed vs method           chi-square independence    4.75e-02  reject H0
+study_hours vs score       Pearson correlation        4.78e-71  reject H0
+sleep_hours vs score       Pearson correlation        6.08e-03  reject H0
+
+5 tests: Bonferroni threshold 0.010; decisions that change: ['passed vs method']
+plot saved to 02-03-14-e2.png
+```
+
+### 14-e3. Apply linear regression: predict the score from all features
+
+**Read first:** [02-01-14-e3.md](../02-01-theory/02-01-14-eda-examples/02-01-14-e3.md) (the data and the computation by hand). **Data:** [02-03-14-students.csv](data/02-03-14-students.csv). The script:
+
+1. Reads and cleans the data, turns school and method into dummies with `pd.get_dummies`,
+2. Fits the multiple regression with `np.linalg.lstsq`, with SE, t and p for every coefficient,
+3. Compares with study hours alone, checks on a 240/60 train/test split, and predicts one student,
+4. Plots predicted against actual, residuals against fitted, and a Q–Q plot.
+
+**Run it**
+
+```bash
+python 02-03-14-e3.py
+```
+
+Expected output:
+
+```text
+features: ['study_hours', 'sleep_hours', 'attendance_pct', 'method_B', 'school_Y', 'school_Z']
+   study_hours  sleep_hours  attendance_pct  method_B  school_Y  school_Z
+0          5.2          7.6            88.0       0.0       1.0       0.0
+1         12.2          8.5            89.0       0.0       1.0       0.0
+2          6.2          8.3            74.0       1.0       0.0       0.0
+3          3.4          6.5            87.0       0.0       1.0       0.0
+4          5.6          7.1            79.0       1.0       1.0       0.0 
+
+coefficient         estimate     SE       t       p
+intercept             23.468   4.480    5.24   3.1e-07
+study_hours            3.905   0.149   26.23   7.1e-79
+sleep_hours            1.589   0.373    4.26   2.7e-05
+attendance_pct         0.148   0.041    3.65   3.1e-04
+method_B               2.471   0.740    3.34   9.5e-04
+school_Y               2.196   0.890    2.47   1.4e-02
+school_Z              -3.126   0.926   -3.38   8.3e-04
+
+R^2 = 0.7261, residual sd = 6.34 points
+the data were generated with 15 + 4 study + 2 sleep + 0.2 attendance + 3 [B] + 2 [Y] - 3 [Z] + noise (sd 6)
+
+study_hours only: score = 47.89 + 3.927 study_hours, R^2 = 0.6561
+train on 240, test on 60: test R^2 = 0.7770, test RMSE = 5.42 points
+predicted score: 8 h study, 7.5 h sleep, 90% attendance, method B, school Z -> 79.3
+
+residuals: mean 2.7e-13, sd 6.34, skew -0.083, Shapiro-Wilk p = 0.732
+plot saved to 02-03-14-e3.png
+```
+
+---
 
 ## Supplementary s1. Generating random data for different distributions
 

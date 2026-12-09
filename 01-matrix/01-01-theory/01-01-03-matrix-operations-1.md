@@ -46,6 +46,13 @@ Element `(i, j)` of `A B` is **row `i` of A** times **column `j` of B**, multipl
 (A B)_ij = a_i1·b_1j + a_i2·b_2j + ... + a_in·b_nj
 ```
 
+*Where:*
+- `(A B)_ij`: the entry in row `i`, column `j` of the product.
+- `a_ik`: entry of A in row `i`, column `k`; `b_kj`: entry of B in row `k`, column `j` ([What is a matrix?](01-01-01-what-is-a-matrix.md#3-entries-a_ij)).
+- `n`: the **inner** size: the number of columns of A, which must equal the number of rows of B.
+
+**Why row times column?** A matrix is a way to move a vector ([What is a matrix?](01-01-01-what-is-a-matrix.md#7-matrix-times-vector)). `A B` is defined so that multiplying by `A B` is the same as moving the vector with `B` first and then with `A`: `(A B) v = A (B v)`. Working that out for every entry gives exactly the row-times-column rule. Each entry is a **dot product**: it is large when row `i` of A and column `j` of B have large numbers in the same places, near 0 when they cancel out.
+
 For our A and B:
 
 ```text
@@ -57,12 +64,11 @@ Walk through one element: `(A B)_21` uses row 2 of A `[3 4]` and column 1 of B `
 
 ### Sizes must fit
 
-```text
-  A        B          A B
-(m x n) (n x p)  =  (m x p)
-     └─┬─┘
-   must match
-```
+| Matrix | Size (rows x columns) | Note |
+|--------|-----------------------|------|
+| A | m x **n** | its column count **n** ... |
+| B | **n** x p | ... must equal this row count **n** |
+| A B | m x p | the outer numbers m and p give the size of the result |
 
 The **inner** numbers must be equal; the **outer** numbers give the size of the result.
 
@@ -130,12 +136,15 @@ Both give `[63 22 ; 143 50]`. So the brackets can be dropped and we just write `
 (m x n) (n x o) (o x p) = (m x p)
 ```
 
+*Where:*
+- `m, n, o, p`: the sizes (rows x columns) of A, B and C. Each inner pair (`n` and `n`, `o` and `o`) must match; the result is m x p.
+
 Each neighbouring pair must match; the result takes the first and last numbers.
 
 ### Same answer, different amount of work
 
 The bracket choice does not change the answer, but it can change the **number of multiplications** a lot.
-Multiplying an `(m x n)` by an `(n x p)` matrix costs `m·n·p` multiplications. With A 10 x 1000, B 1000 x 2, C 2 x 500:
+Multiplying an `(m x n)` by an `(n x p)` matrix costs `m·n·p` multiplications. (`m·p` entries in the result, each a sum of `n` products.) With A 10 x 1000, B 1000 x 2, C 2 x 500:
 
 | Order | Work |
 |-------|------|
@@ -151,6 +160,15 @@ A (B + C) = A B + A C        (A + B) C = A C + B C
 ```
 
 Keep the left/right sides as written, because `A B ≠ B A`.
+
+## Reading the key numbers
+
+| Quantity | Why we use it | Small value means | Large value means | Compare it with |
+|---|---|---|---|---|
+| inner sizes (`n` and `n`) | decide whether `A B` exists | | | each other: they must be equal |
+| outer sizes (`m`, `p`) | the size of the result | | | the shape you expect, e.g. one row per example |
+| entry `(A B)_ij` | how strongly row `i` of A and column `j` of B line up | they cancel out | they line up strongly | the other entries of the same row |
+| cost `m·n·p` | how much work a product is | quick | slow; choose the bracket order with the smallest total | the other bracket orders of a chain |
 
 ## Summary
 

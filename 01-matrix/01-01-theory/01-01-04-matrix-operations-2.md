@@ -30,6 +30,10 @@ A I = [ 3  4 ] [ 0  1 ] = [ 3·1 + 4·0   3·0 + 4·1 ] = [ 3  4 ] = A
 A I = I A = A          I v = v   for any vector v
 ```
 
+*Where:*
+- `I`: the identity matrix (1s on the diagonal, 0s elsewhere) of the size that fits.
+- `A`: any matrix; `v`: any vector of matching length.
+
 `I` must have the size that makes the product fit: for a 2 x 3 matrix, `I₂ · (2 x 3)` and `(2 x 3) · I₃`.
 
 ## 2. The transpose Aᵀ
@@ -56,6 +60,11 @@ An M x N matrix becomes N x M. A column vector becomes a row vector and back.
 (A B)ᵀ = Bᵀ Aᵀ        <- the order flips
 ```
 
+*Where:*
+- `Aᵀ`: A transposed (rows become columns); `k`: any single number (scalar).
+
+**Why does the order flip?** `A B` means "B first, then A". Transposing turns rows into columns, which reverses the direction in which the product is read, so the last matrix applied comes out first, like taking off socks and shoes in the reverse order of putting them on.
+
 **Check the last one** with A above and `B = [5 6 ; 7 8]` from page 1, where `A B = [19 22 ; 43 50]`:
 
 ```text
@@ -79,6 +88,10 @@ Two column vectors `u` and `v` of the same length: `uᵀ v` is a 1 x 1 result, t
 u = [ 1 ; 2 ], v = [ 3 ; 4 ]      uᵀ v = [ 1  2 ] [ 3 ; 4 ] = 1·3 + 2·4 = 11
 ```
 
+*Where:*
+- `u`, `v`: two column vectors of the same length; `uᵀ` is `u` written as a row.
+- `uᵀ v`: their dot product, one number. *Reading:* positive means the vectors point in roughly the same direction, 0 means they are perpendicular, negative means roughly opposite directions; its size also grows with the lengths of the vectors.
+
 ## 3. The inverse A⁻¹
 
 The inverse undoes `A`, the way `1/5` undoes `5`:
@@ -98,6 +111,12 @@ A = [ c  d ]    A⁻¹  =  ---------  ·  [ -c   a ]
 ```
 
 Swap `a` and `d`, change the sign of `b` and `c`, divide everything by the determinant.
+
+*Where:*
+- `a, b, c, d`: the entries of A (row 1: `a b`, row 2: `c d`).
+- `a·d - b·c`: the determinant `det(A)` ([Two lines, one crossing point](01-01-02-two-lines-intersect.md#step-4-when-is-there-exactly-one-answer-the-determinant)).
+
+**How to read it.** Every entry of `A⁻¹` is divided by `det(A)`. If `det(A)` is close to 0, the entries of `A⁻¹` become huge, so tiny errors in `b` turn into large errors in `v = A⁻¹ b`. If `det(A) = 0` there is nothing to divide by, and no inverse.
 
 ### Example
 
@@ -159,6 +178,14 @@ The second row is twice the first, so `S` squashes the plane onto a line and not
 ```
 
 For bigger matrices there is no short formula; the inverse is found by elimination (Gauss-Jordan), the same steps as solving the equations by hand.
+
+## Reading the key numbers
+
+| Quantity | Why we use it | Small value means | Large value means | Compare it with |
+|---|---|---|---|---|
+| `det(A)` | decides whether `A⁻¹` exists and how stable it is | (near 0) `A⁻¹` has huge entries, unstable results | a well-behaved inverse | 0 |
+| entries of `A⁻¹` | how strongly each result reacts to each input | | a small change in `b` causes a big change in `v` | the entries of A |
+| dot product `uᵀ v` | how much two vectors point the same way | (near 0) unrelated, perpendicular | strongly aligned (negative: opposite) | the product of the two lengths: their ratio is the cosine of the angle, between −1 and 1 |
 
 ## Summary
 

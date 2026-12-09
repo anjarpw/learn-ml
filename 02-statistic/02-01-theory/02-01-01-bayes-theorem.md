@@ -12,6 +12,11 @@ start with what you believed before (the **prior**), weigh it by how well each e
 
 $P(A \mid B)$ reads "the probability of A **given** B": we only look at the cases where B happened.
 
+*Where:*
+- $P(\cdot)$: probability of the event in brackets; $P(A \mid B)$ means the probability of $A$ given that $B$ happened (this page).
+- $A$: an event (this page).
+- $B$: another event (the evidence or condition) (this page).
+
 ```math
 P(A \mid B) = \frac{P(A \cap B)}{P(B)}
 ```
@@ -34,6 +39,13 @@ Both directions share the same joint probability $P(A \cap B)$, so $P(A \mid B)\
 `H` is the hypothesis (the patient is sick), `E` is the evidence (the test came back positive).
 The bottom line, $P(E)$, adds up every way the evidence can happen (law of total probability):
 
+*Where:*
+- $P(\cdot)$: probability of the event in brackets; $P(A \mid B)$ means the probability of $A$ given that $B$ happened (this page).
+- $A$: an event (this page).
+- $B$: another event (the evidence or condition) (this page).
+- $H$: hypothesis: the possible cause we want the probability of (this page).
+- $E$: evidence: what we observed (this page).
+
 ```math
 P(E) = P(E \mid H)\,P(H) + P(E \mid \text{not } H)\,P(\text{not } H)
 ```
@@ -48,6 +60,10 @@ P(E) = P(E \mid H)\,P(H) + P(E \mid \text{not } H)\,P(\text{not } H)
 | **False positive rate** | of the healthy, the share wrongly flagged | $P(+ \mid \neg D) = 1 - \text{specificity}$ |
 | **False negative rate** | of the sick, the share the test misses | $P(- \mid D) = 1 - \text{sensitivity}$ |
 | **Posterior** (positive predictive value) | of the positives, the share truly sick | $P(D \mid +)$ |
+
+*Where:*
+- $P(\cdot)$: probability of the event in brackets; $P(A \mid B)$ means the probability of $A$ given that $B$ happened (this page).
+- $D$: event: the person has the disease (this page).
 
 ## 5. Case study: a positive test for a rare disease
 
@@ -73,6 +89,10 @@ Most people guess "about 90 to 95%". Let's count.
 ```math
 P(D \mid +) = \frac{\text{sick and positive}}{\text{all positives}} = \frac{95}{95 + 990} = \frac{95}{1085} \approx 0.088
 ```
+
+*Where:*
+- $P(\cdot)$: probability of the event in brackets; $P(A \mid B)$ means the probability of $A$ given that $B$ happened (this page).
+- $D$: event: the person has the disease (this page).
 
 Only about **8.8%**. A positive result raises the chance from 1% to 8.8% (almost 9 times higher), but most positives are still false alarms.
 
@@ -116,6 +136,10 @@ A negative result is very reassuring (99.94% healthy). Rare-disease tests are go
 P(D \mid +) = \frac{950}{950 + 900} = \frac{950}{1850} \approx 0.514
 ```
 
+*Where:*
+- $P(\cdot)$: probability of the event in brackets; $P(A \mid B)$ means the probability of $A$ given that $B$ happened (this page).
+- $D$: event: the person has the disease (this page).
+
 Same test, same result, but now about **51%**. The prior matters as much as the test.
 
 **A second test.** Today's posterior becomes tomorrow's prior. Start from 0.0876 and test positive again (assuming the two tests err independently):
@@ -132,6 +156,10 @@ Two positives take you from 1% to about **48%**. This "posterior becomes the nex
 - **Precision vs recall** in classification are exactly PPV ($P(D \mid +)$) vs sensitivity ($P(+ \mid D)$). With imbalanced classes, high recall can still give low precision, as in the table above.
 - **Bayesian inference**: the prior over model parameters is updated by the data's likelihood. The distributions on the next pages (Gaussian, binomial, Poisson) are the usual likelihood pieces.
 
+*Where:*
+- $P(\cdot)$: probability of the event in brackets; $P(A \mid B)$ means the probability of $A$ given that $B$ happened (this page).
+- $D$: event: the person has the disease (this page).
+
 ## 8. Case studies
 
 Each case study has a **by-hand walkthrough** (the link: problem, computation step by step, picture; no code). Read it first,
@@ -142,6 +170,18 @@ then run the matching script in [02-03 Implementation](../02-03-implementation/R
 | e1 | [A positive test for a rare disease](02-01-01-bayes-theorem-examples/02-01-01-e1.md) ([code](../02-03-implementation/02-03-01-e1.py)) | The example above, checked on 1,000,000 simulated people; how the answer depends on the prior | 8.8% after one positive, 48% after two; 51% if the prior is 10% |
 | e2 | [A tiny Naive Bayes spam filter](02-01-01-bayes-theorem-examples/02-01-01-e2.md) ([code](../02-03-implementation/02-03-01-e2.py)) | Three words with known spam and ham rates. Is "free + winner" spam? | 99.7%; in log-odds each word just adds its evidence |
 | e3 | [Which machine made the defective part?](02-01-01-bayes-theorem-examples/02-01-01-e3.md) ([code](../02-03-implementation/02-03-01-e3.py)) | Three machines, different defect rates; then updating part by part on a box from one machine | the 5%-defect machine is 48% likely; 3 defects in 40 parts make it 72% |
+
+## Reading the key numbers
+
+What each number on this page is for, and how to read its size.
+
+| Quantity | Why we use it | Small value means | Large value means | Compare it with |
+|---|---|---|---|---|
+| prior $P(H)$ | what we believed before seeing the evidence | the cause is rare, so even strong evidence may not make it likely | the cause is common, so little evidence is needed | the posterior: how much the evidence moved it |
+| likelihood $P(E \mid H)$ | how well the cause explains the evidence | the evidence is unusual if $H$ is true | the evidence is typical if $H$ is true | $P(E \mid \neg H)$: their ratio decides the direction and size of the update |
+| evidence $P(E)$ | normalises the result so the posteriors add up to 1 | the evidence is surprising overall, so it moves beliefs a lot | the evidence happens often anyway, so it says little | the likelihood $P(E \mid H)$ |
+| posterior $P(H \mid E)$ | what we believe after the evidence; the number we act on | the cause is still unlikely | the cause is now likely | the prior: up means the evidence supports $H$ |
+| likelihood ratio $P(E \mid H) / P(E \mid \neg H)$ | the strength of the evidence on its own | below 1: evidence against $H$ | above 1: evidence for $H$ (10 or more is strong) | 1, which means the evidence is useless |
 
 ## Summary
 

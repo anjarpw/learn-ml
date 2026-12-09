@@ -42,6 +42,11 @@ Each number inside a matrix is an **entry** (or **element**). Matrices get capit
 a_ij = the entry in row i, column j        (row first, then column)
 ```
 
+*Where:*
+- `a_ij`: the number stored in row `i`, column `j` of matrix **A** (small letter of the matrix's name).
+- `i`: row number, from 1 (top) to M.
+- `j`: column number, from 1 (left) to N.
+
 A general M x N matrix looks like this:
 
 ```text
@@ -50,6 +55,11 @@ A general M x N matrix looks like this:
 A = [  ...   ...  ...   ... ]
     [ a_M1  a_M2  ...  a_MN ]
 ```
+
+*Where:*
+- `M`: number of rows. In a data matrix this is the number of examples, so it grows when you collect more data.
+- `N`: number of columns. In a data matrix this is the number of features.
+- `a_MN`: the entry in the last row and last column. The matrix holds M · N numbers in total.
 
 For the 2 x 3 example:
 
@@ -173,6 +183,11 @@ The one operation needed already on this page. To multiply a matrix by a column 
 [ 1  -1 ] [ 2 ] = [ 1·3 - 1·2 ] = [ 1 ]
 ```
 
+*Where:*
+- `A = [ 2 1 ; 1 -1 ]`: the matrix (2 x 2).
+- `v = [ 3 ; 2 ]`: the vector being multiplied; its length must equal the number of columns of A.
+- `A v = [ 8 ; 1 ]`: the result, one number per row of A. Each entry is a **weighted sum** of the entries of `v`, with that row as the weights: a large entry means the row and the vector "point the same way" (large numbers in matching places), a value near 0 means they cancel out.
+
 - The number of **columns** of the matrix must equal the **length** of the vector (2 = 2 here).
 - An M x N matrix times a vector of length N gives a vector of length **M** (one number per row).
 
@@ -213,6 +228,13 @@ The predictions for **all** houses at once are one matrix-vector product:
 [ 120   4 ]     [ 10 ]    [ 120·3 + 4·10 ]   [ 400 ]
 ```
 
+*Where:*
+- `X`: the data matrix, n x d: one row per example (house), one column per feature (size, rooms).
+- `w`: the weight vector, one weight per feature. A **large** weight means that feature moves the prediction a lot; a weight near 0 means the feature hardly matters; a **negative** weight means more of the feature lowers the prediction.
+- `ŷ` ("y-hat"): the predictions, one per example.
+- `y`: the true answers (prices), compared with `ŷ` to measure how good `w` is.
+- `n`: number of examples (rows of X); `d`: number of features (columns of X, entries of w).
+
 Training a model means finding the `w` that makes `ŷ` (predictions) close to `y` (true prices).
 With 1,000,000 houses and 50 features the formula is still just `ŷ = X w`.
 
@@ -235,6 +257,15 @@ Computers, and GPUs especially, are built to do matrix arithmetic in bulk. Writi
 | Square, diagonal, identity, symmetric | special shapes with extra structure |
 | `A v` | each row of A times v, added up; needs columns of A = length of v |
 | ML | data `X` (samples x features), weights `w` or `W`, predictions `X w` |
+
+## Reading the key numbers
+
+| Quantity | Why we use it | Small value means | Large value means | Compare it with |
+|---|---|---|---|---|
+| size M x N | tells you which operations are allowed and how much memory and computation are needed | little data / few features | a lot of data (large M) or many features (large N) | the other matrix in an operation: sizes must fit |
+| entry `a_ij` | one measurement, one coefficient or one pixel | | | the other entries in the same column (same kind of measurement) |
+| entry of `A v` | a weighted sum: row of A times v | the row and the vector cancel out | the row and the vector line up | the other entries of `A v`: which rows respond most to `v` |
+| weight `w_j` | how much feature `j` moves a prediction | feature `j` barely matters | feature `j` matters a lot | other weights, but only if the features are on similar scales (metres vs millimetres changes the weight) |
 
 ## Try it yourself
 

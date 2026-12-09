@@ -23,7 +23,7 @@ Not everyone needs every chapter. Use the guide under each one to decide how muc
 |---|---------|----------------|
 | 00 | [Python basics](00-python/) | Enough Python to read and run every script in this series |
 | 01 | [Matrices](01-matrix/01-01-theory/README.md) | Vectors and matrices, matrix operations, eigenvectors and the SVD |
-| 02 | [Probability and statistics](02-statistic/02-01-theory/README.md) | Bayes' theorem, expectation, the Gaussian, binomial and Poisson distributions, skewness and kurtosis, confidence intervals |
+| 02 | [Probability and statistics](02-statistic/02-01-theory/README.md) | Bayes' theorem, expectation, the Gaussian, binomial and Poisson distributions, skewness and kurtosis, confidence intervals, hypothesis testing, t-tests, chi-square, ANOVA, correlation, linear regression, exploratory data analysis |
 | 03 | Calculus *(coming soon)* | Derivatives, the chain rule and gradients |
 | 04 | Stochastic gradient descent *(coming soon)* | How a model learns by following the gradient downhill |
 
@@ -89,7 +89,7 @@ The Python chapter is simpler: one runnable script per topic, all in `00-python/
 3. Install the libraries:
 
    ```bash
-   python -m pip install numpy scipy matplotlib pandas
+   python -m pip install numpy scipy matplotlib pandas seaborn
    ```
 
 On Windows, if `python` isn't found, use `py` instead.

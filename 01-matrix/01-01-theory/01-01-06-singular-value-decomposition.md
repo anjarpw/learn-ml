@@ -13,6 +13,11 @@ M = U Σ Vᵀ
 (m x n) (m x m)  (m x n)  (n x n)
 ```
 
+*Where:*
+- `M`: any matrix, m rows by n columns.
+- `U`, `V`: orthogonal matrices (their columns are perpendicular unit vectors, so `UᵀU = I`); `Vᵀ` is V transposed ([Matrix operations 2](01-01-04-matrix-operations-2.md)).
+- `Σ` (capital sigma): diagonal, holding the singular values `σ₁ ≥ σ₂ ≥ ... ≥ 0`. *Reading:* each `σᵢ` is how much M stretches along one direction; a singular value of 0 means M squashes that direction flat.
+
 | Piece | What it is | What it does to a vector |
 |-------|------------|--------------------------|
 | `Vᵀ` | orthogonal matrix (`VᵀV = I`), columns `v₁, v₂, ...` | **rotate** (or mirror), no stretching |
@@ -34,6 +39,10 @@ That is an eigen-decomposition of `MᵀM`. So:
 1. The `vᵢ` are the **eigenvectors of `MᵀM`**.
 2. The singular values are the **square roots** of its eigenvalues: `σᵢ = √λᵢ`.
 3. Each `uᵢ = M vᵢ / σᵢ`.
+
+*Where:*
+- `vᵢ`: column `i` of V (an input direction); `uᵢ`: column `i` of U (the matching output direction).
+- `λᵢ`: the eigenvalues of `MᵀM` ([Eigenvalues and eigenvectors](01-01-05-eigenvalues-eigenvectors.md)); `σᵢ = √λᵢ`.
 
 ## 3. Worked example
 
@@ -120,6 +129,9 @@ SVD writes `M` as a **sum of simple pieces**, each one a column times a row, sor
 M = σ₁ u₁ v₁ᵀ + σ₂ u₂ v₂ᵀ + ...
 ```
 
+*Where:*
+- `σᵢ uᵢ vᵢᵀ`: piece `i`, a column times a row (a rank-1 matrix), weighted by its singular value. *Reading:* pieces with large `σᵢ` carry most of the matrix; pieces with tiny `σᵢ` are mostly noise and can be dropped.
+
 Keep only the first piece:
 
 ```text
@@ -130,6 +142,15 @@ M₁ = σ₁ u₁ v₁ᵀ = 3√5 · ------------- · [ 3 ] · [ 1  1 ] = ----- 
 
 The leftover is the second piece, `M - M₁ = σ₂ u₂ v₂ᵀ = [1.5 -1.5 ; -0.5 0.5]`, and its size is exactly `σ₂ ≈ 2.236`.
 Throwing away the smallest singular values gives the **best** possible approximation with fewer numbers. With a 1000 x 1000 image, keeping 50 pieces stores about 10% of the numbers and usually still looks like the image.
+
+## Reading the key numbers
+
+| Quantity | Why we use it | Small value means | Large value means | Compare it with |
+|---|---|---|---|---|
+| singular value `σᵢ` | how much M stretches along direction `vᵢ` | that direction carries little information (often noise) | an important direction | `σ₁`, the largest |
+| number of non-zero `σᵢ` (the **rank**) | how many independent directions M really has | the data are simpler than their size suggests | | the number of rows and columns |
+| `σ₁ / σ_smallest` (the **condition number**) | how sensitive solving `M v = b` is to small errors | (near 1) stable | nearly singular: tiny errors are hugely amplified | 1 (perfect) |
+| share kept `(σ₁² + ... + σₖ²) / (σ₁² + σ₂² + ...)` | how much of M a low-rank approximation keeps | too few pieces kept | a good approximation | the number of pieces `k` you store |
 
 ## 6. SVD and eigenvalues side by side
 
